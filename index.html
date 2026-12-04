@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>PVT-10｜手機與電腦雙平台持續性警覺測驗</title>
+  <style>
+    :root { font-family: system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif; color:#eff4fc; background:#0c1220; }
+    *{box-sizing:border-box}
+    body{margin:0; min-height:100vh; overscroll-behavior-y:none; }
+    body.in-test{overflow:hidden;}
+    body.in-test main{padding:0; max-width:none;}
+    body.in-test header, body.in-test section:not(#testPanel), body.in-test .footer{display:none!important}
+    body.in-test #testPanel{display:flex!important;flex-direction:column;height:100dvh;min-height:100vh;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top, 0px) + 9px) 12px calc(env(safe-area-inset-bottom, 0px) + 10px);background:#0c1220}
+    body.in-test .target{margin:10px 0 4px; flex:1; height:auto; min-height:0; width:100%;}
+    body.in-test #testPanel>.note{margin:8px 0 4px;}
+    body.in-test #testPanel>.btnrow{margin-top:7px}
+    @supports not (height:100dvh){ body.in-test #testPanel{height:100vh} }
+    main{max-width:900px;margin:auto;padding:28px 18px 48px}
+    h1{font-size:clamp(25px,4vw,35px);margin:4px 0 10px;letter-spacing:.01em}
+    h2{font-size:20px;margin:0 0 14px}
+    p{color:#c6d2e4;line-height:1.75}
+    .eyebrow{color:#8fb2ec;font-size:12px;font-weight:750;letter-spacing:2px}
+    .muted{color:#a4b5cf}
+    .panel{background:#151e2f;border:1px solid #31415a;border-radius:18px;padding:23px;margin-top:18px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .field{margin-top:6px}
+    label{font-weight:650;display:block;margin-bottom:7px}
+    input{width:100%;background:#0e1625;color:#f5f9ff;border:1px solid #5c708c;border-radius:10px;padding:12px;font:inherit}
+    input:focus{outline:3px solid #467eba}
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+    button{appearance:none;border:1px solid #7189ad;background:#263c5b;color:#f9fcff;padding:12px 18px;font:inherit;font-weight:750;border-radius:11px;cursor:pointer}
+    button.primary{background:#4a85dd;border-color:#4a85dd;color:#fff}
+    button.negative{background:#692d38;border-color:#8e4d59}
+    button:hover:not(:disabled){filter:brightness(1.13)}
+    button:disabled{opacity:.4;cursor:default}
+    .note{font-size:13px;line-height:1.6;color:#a9bbd4}
+    .note strong{color:#e7f1ff}
+    .hidden{display:none!important}
+    .target{margin-top:18px;height:min(50vh,370px);min-height:275px;background:#080d15;border:2px solid #3f526e;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;outline:0;cursor:pointer}
+    .target:focus-visible{border-color:#6fa0ec}
+    .target-label{font-size:12px;letter-spacing:.12em;color:#8ea2bf;margin-bottom:22px}
+    #counter{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-family:ui-monospace,Consolas,Menlo,monospace;font-weight:750;font-size:clamp(51px,9vw,96px);letter-spacing:.04em;color:#e9f074;min-height:1.35em;text-align:center;white-space:nowrap}
+    .prompt{font-size:15px;color:#bac9df;min-height:1.6em;text-align:center}
+    .status-pill{display:inline-flex;padding:6px 10px;border-radius:100px;background:#294368;color:#d8eaff;font-size:12px;font-weight:750}
+    .metric{background:#0f1826;border:1px solid #34445b;border-radius:12px;padding:14px}
+    .metric .val{font-size:25px;line-height:1.35;font-weight:800;font-variant-numeric:tabular-nums}
+    .metric .lbl{font-size:12px;color:#aec0d9;margin-top:6px}
+    .small{font-size:13px}
+    .warning{padding:12px 14px;border-radius:10px;background:#382719;border:1px solid #8a6232;color:#ffe4b5;font-size:14px;line-height:1.65}
+    .pillrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    a{color:#9fc7ff}
+    details{margin-top:15px}
+    summary{cursor:pointer;color:#dce9ff;font-weight:700}
+    li{line-height:1.9;color:#c6d2e4}
+    .footer{font-size:12px;color:#879bb9;text-align:center;margin-top:24px}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.panel{padding:17px} #counter{font-size:clamp(48px,14vw,90px)} .target-label{font-size:10px} button{min-height:45px} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">SCIENCE FAIR · MOBILE TOUCH · V1.1</div>
+    <h1>PVT-10 手機／電腦持續性注意力測驗</h1>
+    <p>手機觸控與電腦鍵盤雙模式｜正式測驗 10 分鐘｜可匯出逐次反應資料供科展預試。</p>
+  </header>
+
+  <section id="setup" class="panel">
+    <h2>開始前設定</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="pid">匿名受試者編號（必填）</label>
+        <input id="pid" maxlength="40" placeholder="例如 S001" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="order">測驗順序（選填）</label>
+        <input id="order" maxlength="40" placeholder="例如 先 PVT 後 Flanker" autocomplete="off">
+      </div>
+    </div>
+    <p class="small">請先取得受試者知情同意。手機請使用 Safari 或 Chrome，固定直向、關閉通知、勿接電話或切換 App，測驗前關閉省電模式；電腦可用空白鍵。<strong>手機與電腦反應時間不可視為完全等效，正式分析建議統一設備。</strong></p>
+    <div class="warning">本工具為研究預試程式，未經硬體校正或正式心理計量驗證；手機觸控、刷新率及瀏覽器延遲會影響毫秒數。切換分頁或電話干擾會中止並標記無效。此版<strong>不會自動上傳資料</strong>，需另行收集 CSV。</div>
+    <div class="btnrow">
+      <button id="practiceBtn">先練習 3 次（不計分）</button>
+      <button id="startBtn" class="primary">開始正式 10 分鐘測驗</button>
+    </div>
+    <p class="note">操作方式：盯著螢幕中央。出現黃色計時數字時，手機<strong>輕點黑色測驗區任一位置</strong>；電腦<strong>按一下空白鍵</strong>。沒出現數字時不要操作。測驗時不要切換 App 或分頁。</p>
+  </section>
+
+  <section id="testPanel" class="panel hidden" aria-live="off">
+    <div class="pillrow"><span id="modeLabel" class="status-pill">測驗中</span><span id="testInfo" class="muted small">請注視中央</span></div>
+    <div id="target" class="target" tabindex="0" aria-label="測驗呈現區域；手機點擊此區或電腦按空白鍵作答">
+      <div class="target-label">PSYCHOMOTOR VIGILANCE TEST · TOUCH / SPACE</div>
+      <div id="counter">·</div>
+      <div id="prompt" class="prompt">等待刺激，請勿提前按鍵</div>
+    </div>
+    <div class="btnrow"><button id="abortBtn" class="negative">中止並標記無效</button></div>
+    <p class="note">正式施測不顯示倒數。手機點黑色區域，電腦按空白鍵。若切換 App、來電或旋轉螢幕，本次資料可能標記無效。</p>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="pillrow"><h2>測驗結果</h2><span id="resultTag" class="status-pill">已完成</span></div>
+    <p id="resultMsg"></p>
+    <div class="grid3">
+      <div class="metric"><div class="val" id="rtMedian">—</div><div class="lbl">有效反應時間中位數（ms）</div></div>
+      <div class="metric"><div class="val" id="lapsCount">—</div><div class="lbl">注意力遲緩次數（≥ 500 ms）</div></div>
+      <div class="metric"><div class="val" id="falseCount">—</div><div class="lbl">過早反應次數</div></div>
+      <div class="metric"><div class="val" id="nValid">—</div><div class="lbl">有效反應次數</div></div>
+      <div class="metric"><div class="val" id="nStimuli">—</div><div class="lbl">已呈現刺激次數</div></div>
+      <div class="metric"><div class="val" id="timeouts">—</div><div class="lbl">30秒未反應次數</div></div>
+    </div>
+    <div class="btnrow">
+      <button class="primary" id="csvAll">下載完整研究資料 CSV（推薦）</button>
+      <button id="csvTrials">下載逐次紀錄 CSV</button>
+      <button id="csvSummary">下載統計摘要 CSV</button>
+      <button id="restart">重新開始</button>
+    </div>
+    <p class="note">建議先下載「完整研究資料 CSV」，包含每次刺激與本次統計數據。下載前請勿關閉網頁。資料只儲存在目前頁面記憶體，<strong>不會上傳到網路</strong>。包含失焦、分頁隱藏、超過預定刺激呈現時點的延遲及每次試次的原始時間資料；如果因失焦中止，該次必須標示無效。</p>
+  </section>
+
+  <section class="panel">
+    <h2>測量規則與科展統計說明</h2>
+    <div class="grid">
+      <div>
+        <strong>正式測驗參數</strong>
+        <ul>
+          <li>正式測驗 10 分鐘；最後一個已出現的刺激仍允許作答。</li>
+          <li>每次反應後 2～10 秒隨機間隔，間隔包含 1 秒回饋時間。</li>
+          <li>反應時間 &lt; 100 ms：過早反應。</li>
+          <li>反應時間 ≥ 500 ms：注意力遲緩。</li>
+          <li>超過 30 秒未反應：逾時。</li>
+        </ul>
+      </div>
+      <div>
+        <strong>主要分析數據</strong>
+        <ul>
+          <li>有效 RT 中位數（ms）。</li>
+          <li>遲緩次數與遲緩率。</li>
+          <li>過早反應次數與逾時次數。</li>
+          <li>每次試次的 RT、預定與實際呈現時間。</li>
+          <li>施測裝置、瀏覽器、輸入方式、失焦與資料有效性註記。</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>研究與技術限制（請先閱讀）</summary>
+      <p class="small">本版採 JavaScript <code>performance.now()</code> 與 <code>requestAnimationFrame()</code> 估計視覺刺激開始時間，不能量測螢幕實際發光時間或鍵盤的物理按鍵時刻。螢幕延遲、鍵盤延遲、瀏覽器排程都會影響數據；試次間隔雖符合指定範圍，但不是已驗證儀器的完全等效複製品。建議固定設備類型、操作方向、瀏覽器及環境；做預試與重測信度評估。此版本僅供教育與研究方法預試，不能用於醫療診斷。</p>
+      <p class="small">CSV 中的 <code>frame_delay_ms</code> 是 rAF 進入刺激呈現流程時相對預定開始時刻的延遲，無法完全代表螢幕光學延遲；<code>is_valid_session</code> 記錄是否完成且未失焦，不代表設備已通過精度驗證。</p>
+    </details>
+    <p class="note">參考文獻：Basner & Dinges (2011), <em>Maximizing Sensitivity of the Psychomotor Vigilance Test (PVT) to Sleep Loss</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3079937/" target="_blank" rel="noopener">免費閱讀原文</a>。本程式是依公開描述重新撰寫的教學實作，不是作者官方授權或實驗室驗證版本。</p>
+  </section>
+  <div class="footer">PVT-10 科展研究預試工具 · V1.1 · 手機觸控／電腦鍵盤 · 不自動上傳 · 請勿作為醫療診斷</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const VERSION = 'PVT10-ScienceFair-Mobile-1.1';
+  const DURATION_MS = 600000;
+  const MIN_ISI_MS = 2000;
+  const MAX_ISI_MS = 10000;
+  const FEEDBACK_MS = 1000;
+  const TIMEOUT_MS = 30000;
+  const FALSESTART_THRESHOLD_MS = 100;
+  const LAPSE_THRESHOLD_MS = 500;
+  const els = Object.fromEntries(['setup','pid','order','practiceBtn','startBtn','testPanel','modeLabel','testInfo','target','counter','prompt','abortBtn','result','resultTag','resultMsg','rtMedian','lapsCount','falseCount','nValid','nStimuli','timeouts','csvTrials','csvSummary','csvAll','restart'].map(id => [id, document.getElementById(id)]));
+
+  let state='idle', phase='waiting', practice=false;
+  let startedAt=0, startedUTC='', sessionID='', participantID='', orderText='';
+  let trialCount=0, eventCount=0, practiceTrials=0, currentIsi=0, nextOnset=0;
+  let actualOnset=0, expectedOnset=0, feedbackEnd=0, feedbackText='';
+  let runningRAF=0, rows=[], nVisibility=0, nBlur=0, outcome='';
+  let savedTrials=false, savedSummary=false, savedAll=false;
+  let responseMethods = new Set();
+  let paintLast=0;
+
+  const randomISI=() => (Math.floor(Math.random()*9)+2)*1000;
+  const tnow=() => performance.now();
+  const pretty=(n,d=1) => Number.isFinite(n) ? n.toFixed(d) : '—';
+  const iso=() => new Date().toISOString();
+
+  function setView(section){
+    els.setup.classList.toggle('hidden',section!=='setup');
+    els.testPanel.classList.toggle('hidden',section!=='test');
+    els.result.classList.toggle('hidden',section!=='result');
+  }
+  function renderCounter(value,color){ els.counter.textContent=value; els.counter.style.color=color || '#e9f074'; }
+  function renderPhase(){
+    if(phase==='waiting'){ renderCounter('·','#9fb0ca'); els.prompt.textContent='等待刺激，請勿提前按鍵'; }
+    else if(phase==='feedback'){renderCounter(feedbackText,feedbackText==='FS'?'#ff8c8c':'#e9f074');els.prompt.textContent=feedbackText==='FS'?'過早按鍵，等待下一次刺激':'請等待下一次刺激';}
+  }
+  function newSession(prac){
+    cancelAnimationFrame(runningRAF);
+    practice=prac;
+    participantID=(els.pid.value||'').trim();
+    orderText=(els.order.value||'').trim();
+    if(!practice && !participantID){alert('請先填寫匿名受試者編號，例如 S001。');els.pid.focus();return;}
+    if(!practice && !window.performance){alert('此瀏覽器不支援必要的高精度計時功能。');return;}
+    sessionID='PVT10-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+    startedAt=tnow();startedUTC=iso();trialCount=0;eventCount=0;practiceTrials=0;
+    rows=[];nVisibility=0;nBlur=0;outcome='';savedTrials=false;savedSummary=false;savedAll=false;responseMethods=new Set();
+    state=practice?'practice':'running';
+    els.modeLabel.textContent=practice?'練習中｜3 試次':'正式測驗中｜10 分鐘';
+    els.testInfo.textContent=practice?'完成3次刺激後自動返回':'觸碰黑色區域／按空白鍵；無倒數';
+    document.body.classList.add('in-test');
+    setView('test');
+    els.target.focus({preventScroll:true});
+    scheduleNext(startedAt);
+    runningRAF=requestAnimationFrame(loop);
+  }
+  function scheduleNext(after){
+    currentIsi=practice ? (Math.floor(Math.random()*2)+2)*1000 : randomISI();
+    nextOnset=after+currentIsi;
+    phase='waiting';
+    renderPhase();
+  }
+  function appendRow(type, now, rt=null, details={}){
+    eventCount++;
+    rows.push({
+      event_index:eventCount,
+      stimulus_index:details.stimulusIndex??'',
+      event_type:type,
+      isi_ms:details.isi??currentIsi,
+      planned_onset_ms:details.expected??'',
+      actual_onset_ms:details.actual??'',
+      frame_delay_ms:details.late??'',
+      reaction_time_ms:rt===null?'':Math.round(rt*1000)/1000,
+      is_lapse: type==='lapse'||type==='timeout'?1:0,
+      is_false_start:type.startsWith('false_start')?1:0,
+      is_timeout:type==='timeout'?1:0,
+      elapsed_ms:Math.round((now-startedAt)*1000)/1000,
+      utc:iso()
+    });
+  }
+  function displayStimulus(now){
+    if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
+    phase='stimulus';
+    trialCount++;
+    expectedOnset=nextOnset;
+    actualOnset=tnow();
+    renderCounter('000','#e9f074');
+    els.prompt.textContent='立刻點擊螢幕／按空白鍵！';
+    paintLast=0;
+  }
+  function receiveResponse(now){
+    const rt=now-actualOnset;
+    const extra={stimulusIndex:trialCount,isi:currentIsi,expected:Math.round((expectedOnset-startedAt)*1000)/1000,actual:Math.round((actualOnset-startedAt)*1000)/1000,late:Math.round((actualOnset-expectedOnset)*1000)/1000};
+    if(rt<FALSESTART_THRESHOLD_MS){
+      appendRow('false_start_fast',now,rt,extra);
+      showFeedback(now,'FS');
+    }else{
+      appendRow(rt>=LAPSE_THRESHOLD_MS?'lapse':'valid',now,rt,extra);
+      showFeedback(now,Math.round(rt).toString());
+    }
+    if(practice)practiceTrials++;
+  }
+  function showFeedback(now,value){
+    phase='feedback';feedbackEnd=now+FEEDBACK_MS;feedbackText=value;
+    // In standard PVT the 1 s feedback is part of the next 2–10 s interval.
+    scheduleNext(now);
+    phase='feedback';
+    renderCounter(value,value==='FS'?'#ff8c8c':'#e9f074');
+    els.prompt.textContent=value==='FS'?'過早按鍵，等待下一次刺激':'反應回饋（毫秒）';
+  }
+  function receivePremature(now){
+    appendRow('false_start_early',now,null,{isi:currentIsi});
+    showFeedback(now,'FS');
+  }
+  function loop(){
+    if(state!=='running' && state!=='practice')return;
+    const now=tnow();
+    if(phase==='stimulus'){
+      const rt=now-actualOnset;
+      if(rt>=TIMEOUT_MS){
+        const extra={stimulusIndex:trialCount,isi:currentIsi,expected:Math.round((expectedOnset-startedAt)*1000)/1000,actual:Math.round((actualOnset-startedAt)*1000)/1000,late:Math.round((actualOnset-expectedOnset)*1000)/1000};
+        appendRow('timeout',now,TIMEOUT_MS,extra);
+        if(practice)practiceTrials++;
+        showFeedback(now,'逾時');
+      }else if(now-paintLast>=20){
+        renderCounter(String(Math.max(0,Math.floor(rt))).padStart(3,'0'),'#e9f074');
+        paintLast=now;
+      }
+    }else if(phase==='feedback'){
+      if(now>=feedbackEnd){
+        if(practice && practiceTrials>=3){practiceDone();return;}
+        if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
+        phase='waiting';renderPhase();
+      }
+    }else if(phase==='waiting'){
+      if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
+      if(now>=nextOnset){displayStimulus(now);if(state==='done')return;}
+    }
+    runningRAF=requestAnimationFrame(loop);
+  }
+  function targetPointerdown(ev){
+    if(state!=='running'&&state!=='practice')return;
+    if(ev.pointerType!=='touch'&&ev.pointerType!=='pen'&&ev.pointerType!=='mouse')return;
+    if(ev.pointerType==='mouse' && !ev.isPrimary)return;
+    if(ev.cancelable)ev.preventDefault();
+    responseMethods.add(ev.pointerType);
+    const now=tnow();
+    if(phase==='stimulus')receiveResponse(now);
+    else if(phase==='waiting')receivePremature(now);
+  }
+  function keydown(ev){
+    if(state!=='running'&&state!=='practice')return;
+    if(ev.code!=='Space'&&ev.key!==' ')return;
+    ev.preventDefault();
+    if(ev.repeat||ev.isComposing)return;
+    responseMethods.add('keyboard');
+    const now=tnow();
+    if(phase==='stimulus')receiveResponse(now);
+    else if(phase==='waiting')receivePremature(now);
+    // Feedback is temporarily noninteractive to suppress key bounce/repeated presses.
+  }
+  function practiceDone(){
+    cancelAnimationFrame(runningRAF);state='idle';
+    document.body.classList.remove('in-test');
+    setView('setup');
+    alert('已完成 3 次練習！練習資料不會納入正式測驗。請確認受試者編號後按「開始正式 10 分鐘測驗」。');
+  }
+  function completedStats(){
+    const valid=rows.filter(r=>r.event_type==='valid'||r.event_type==='lapse').map(r=>r.reaction_time_ms).sort((a,b)=>a-b);
+    const median=valid.length ? (valid.length%2? valid[(valid.length-1)/2] : (valid[valid.length/2-1]+valid[valid.length/2])/2) : NaN;
+    const laps=rows.filter(r=>r.is_lapse).length;
+    const fs=rows.filter(r=>r.is_false_start).length;
+    const timeout=rows.filter(r=>r.is_timeout).length;
+    return {valid:valid.length,median,laps,falseStarts:fs,timeouts:timeout,stimuli:trialCount,lapseRate:trialCount?100*laps/trialCount:NaN,
+      longFrameDelays:rows.filter(r=>typeof r.frame_delay_ms==='number'&&r.frame_delay_ms>20).length};
+  }
+  function complete(why){
+    if(state!=='running')return;
+    cancelAnimationFrame(runningRAF);
+    state='done';outcome=why;
+    document.body.classList.remove('in-test');
+    const ok=why==='completed'&&nVisibility===0&&nBlur===0;
+    const s=completedStats();
+    els.resultTag.textContent=ok?'已完成':'已中止／無效';
+    els.resultMsg.textContent=ok?'測驗已完成。請立刻下載兩份 CSV 並妥善保存。':'本次測驗因「'+why+'」中止，資料仍可匯出供品質檢查，但不建議納入正式比較。';
+    els.rtMedian.textContent=pretty(s.median,1);
+    els.lapsCount.textContent=s.laps+' ('+pretty(s.lapseRate,1)+'%)';
+    els.falseCount.textContent=s.falseStarts;
+    els.nValid.textContent=s.valid;
+    els.nStimuli.textContent=s.stimuli;
+    els.timeouts.textContent=s.timeouts;
+    setView('result');
+  }
+  function abort(reason){if(state==='running')complete(reason);else if(state==='practice')practiceDone();}
+  function csvEscape(v){
+    let value=String(v===null||v===undefined?'':v);
+    // Prevent spreadsheet formula injection in participant-entered fields.
+    if(/^[\s]*[=+@\-]/.test(value))value="'"+value;
+    return '"'+value.replace(/"/g,'""')+'"';
+  }
+  function csvDownload(name,headers,records){
+    const data='\uFEFF'+[headers.map(csvEscape).join(','),...records.map(r=>headers.map(h=>csvEscape(r[h])).join(','))].join('\r\n');
+    const blob=new Blob([data],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  function meta(){
+    return {participant_id:participantID,session_id:sessionID,session_started_utc:startedUTC,protocol:'PVT-10 browser research pilot',software_version:VERSION,
+      sequence_note:orderText,device_user_agent:navigator.userAgent,input_methods:[...responseMethods].join('+'),touch_capable:navigator.maxTouchPoints>0?1:0,screen_orientation:(screen.orientation&&screen.orientation.type)||'',screen_width_px:screen.width,screen_height_px:screen.height,device_pixel_ratio:window.devicePixelRatio||1,
+      session_status:outcome,is_valid_session:outcome==='completed'&&nVisibility===0&&nBlur===0?1:0,visibility_interruptions:nVisibility,focus_loss_events:nBlur};
+  }
+  function downloadTrials(){
+    const common=meta();
+    const records=rows.map(r=>({...common,...r}));
+    const headers=[...Object.keys(common),'event_index','stimulus_index','event_type','isi_ms','planned_onset_ms','actual_onset_ms','frame_delay_ms','reaction_time_ms','is_lapse','is_false_start','is_timeout','elapsed_ms','utc'];
+    csvDownload(sessionID+'_trials.csv',headers,records);
+    savedTrials=true;
+  }
+  function downloadSummary(){
+    const s=completedStats();const record={...meta(),duration_seconds:600,stimulus_count:s.stimuli,valid_responses:s.valid,median_rt_ms:Number.isFinite(s.median)?Math.round(s.median*1000)/1000:'',lapses:s.laps,lapse_rate_pct:Number.isFinite(s.lapseRate)?Math.round(s.lapseRate*1000)/1000:'',false_starts:s.falseStarts,timeouts:s.timeouts,stimulus_frame_delay_over20ms:s.longFrameDelays};
+    csvDownload(sessionID+'_summary.csv',Object.keys(record),[record]);
+    savedSummary=true;
+  }
+  function downloadAll(){
+    const s=completedStats();
+    const common={...meta(), duration_seconds:600,stimulus_count:s.stimuli,valid_responses:s.valid,median_rt_ms:Number.isFinite(s.median)?Math.round(s.median*1000)/1000:'',lapses:s.laps,lapse_rate_pct:Number.isFinite(s.lapseRate)?Math.round(s.lapseRate*1000)/1000:'',false_starts:s.falseStarts,timeouts:s.timeouts,stimulus_frame_delay_over20ms:s.longFrameDelays};
+    const records=rows.map(r=>({...common,...r}));
+    const headers=[...Object.keys(common),'event_index','stimulus_index','event_type','isi_ms','planned_onset_ms','actual_onset_ms','frame_delay_ms','reaction_time_ms','is_lapse','is_false_start','is_timeout','elapsed_ms','utc'];
+    csvDownload(sessionID+'_complete.csv',headers,records);savedAll=true;
+  }
+  els.practiceBtn.addEventListener('click',()=>newSession(true));
+  els.startBtn.addEventListener('click',()=>newSession(false));
+  els.abortBtn.addEventListener('click',()=>{if(confirm('確定要中止嗎？此測驗將被標記為無效，但仍可以匯出已取得的資料。'))abort('participant_stopped');});
+  els.csvAll.addEventListener('click',downloadAll);
+  els.csvTrials.addEventListener('click',downloadTrials);
+  els.csvSummary.addEventListener('click',downloadSummary);
+  els.restart.addEventListener('click',()=>{if(!savedAll&&(!savedTrials||!savedSummary)){if(!confirm('你還沒下載完整資料，重新開始會清除本次結果。確定繼續？'))return;}state='idle';rows=[];setView('setup');});
+  window.addEventListener('keydown',keydown,{capture:true});
+  els.target.addEventListener('pointerdown',targetPointerdown,{passive:false});
+  els.target.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('orientationchange',()=>{if(state==='running')abort('orientation_changed');});
+  document.addEventListener('visibilitychange',()=>{if((state==='running'||state==='practice')&&document.hidden){nVisibility++;abort('tab_hidden');}});
+  window.addEventListener('blur',()=>{if((state==='running'||state==='practice')&&!document.hidden){nBlur++;abort('window_lost_focus');}});
+  window.addEventListener('beforeunload',e=>{if(state==='running'||(state==='done'&&!savedAll&&(!savedTrials||!savedSummary))){e.preventDefault();e.returnValue='';}});
+})();
+</script>
+</body>
+</html>
