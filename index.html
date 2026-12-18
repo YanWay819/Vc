@@ -14,6 +14,7 @@ label{display:block;font-weight:700;margin-bottom:8px}input{background:#0a1425;b
 .note{font-size:13px;color:#afc0d7}.warn{color:#ffdc9b;background:#34281c;border:1px solid #9c7236;border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.7}
 #taskPanel{max-width:940px;margin:8px auto;min-height:75vh}.tasktop{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#bfd2ea;font-size:14px;flex-wrap:wrap}.pill{border:1px solid #5f80aa;border-radius:99px;padding:6px 13px;color:#e1ecfa;background:#294361;font-size:13px;font-weight:800}
 .progress{width:100%;height:7px;background:#26384f;border-radius:99px;overflow:hidden;margin:15px 0 20px}.progress >div{height:100%;background:#7caffb;width:0%;transition:width .15s}
+.timerline{display:flex;align-items:center;justify-content:space-between;margin:13px 0 5px;color:#c7d9f3;font-size:14px;font-weight:750}.timerline strong{font-size:20px;font-variant-numeric:tabular-nums;color:#ffdb93}.timeprogress{height:9px;background:#304157;border-radius:999px;overflow:hidden}.timeprogress>div{height:100%;width:100%;background:#ffbf69;transition:width .07s linear}
 .instruction{text-align:center;font-size:clamp(20px,3.5vw,27px);font-weight:800;margin:10px 0 10px;line-height:1.6}.subinstruction{text-align:center;font-size:13px;color:#aebfd7;min-height:23px}
 .stimulus{min-height:250px;background:#0b1424;border:1px solid #3b5678;border-radius:16px;padding:20px 14px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:15px;margin:18px 0;user-select:none;-webkit-user-select:none}
 .textgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,530px);gap:8px 6px;text-align:center}.textgrid span{font-size:clamp(24px,4.8vw,34px);line-height:1.35;display:block;font-weight:650}.refchar{display:inline-block;background:#254674;border-radius:9px;color:#dceaff;min-width:1.8em;padding:0 .12em}
@@ -27,7 +28,7 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 </head>
 <body>
 <main>
-<header><div class="eyebrow">高中生科展研究工具 · V3.0</div><h1>綜合注意力測驗</h1><p class="intro">文字辨識 × 圖片搜尋 × 簡單運算｜手機、平板、電腦皆可使用｜完成後下載 CSV 數據</p></header>
+<header><div class="eyebrow">高中生科展研究工具 · V3.1</div><h1>綜合注意力測驗</h1><p class="intro">文字辨識 × 圖片搜尋 × 簡單運算｜手機、平板、電腦皆可使用｜完成後下載 CSV 數據</p></header>
 <section class="panel" id="setup">
 <h2>測驗說明</h2>
 <div class="cards">
@@ -35,7 +36,7 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 <div class="card"><strong>② 圖片搜尋</strong><small>從圖案陣列中找出唯一不同的圖案，直接點選。測量視覺搜尋的正確率與速度。</small></div>
 <div class="card"><strong>③ 簡單運算</strong><small>完成兩數加減心算，選出答案。測量簡單運算正確率與作答速度。</small></div>
 </div>
-<p><strong>正式測驗：</strong>72題（每類24題），分成3個均衡階段，預計約6～12分鐘，實際時間依作答速度而異。每題設有20秒作答上限。先完成6題練習，再開始正式測驗。正式測驗不顯示對錯；每次從擴充題庫抽題，同一次測驗不會重複相同題目。</p>
+<p><strong>正式測驗：</strong>72題（每類24題），分成3個均衡階段，預計約6～12分鐘，實際時間依作答速度而異。每題限時：文字辨識10秒、圖片搜尋5秒、簡單運算5秒。時間到自動記錄未作答並進入下一題。先完成6題練習，再開始正式測驗。正式測驗不顯示對錯；每次從擴充題庫抽題，同一次測驗不會重複相同題目。</p>
 <div><label for="pname">受試者姓名（正式測驗必填）</label><input id="pname" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="輸入姓名"></div>
 <div class="btnrow"><button id="practiceBtn">開始6題練習</button><button id="startBtn" class="primary">開始正式72題測驗</button></div>
 <p id="setupMessage" role="status" class="note"></p>
@@ -45,6 +46,7 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 <section id="taskPanel" class="panel hidden" aria-live="off">
 <div class="tasktop"><span id="modePill" class="pill">練習中</span><span id="trialInfo">第 1 題</span><span id="blockInfo">文字辨識</span></div>
 <div class="progress"><div id="progressBar"></div></div>
+<div class="timerline"><span>本題剩餘時間</span><strong id="timeLeft">—</strong></div><div class="timeprogress" aria-hidden="true"><div id="timeFill"></div></div>
 <div id="taskInstruction" class="instruction">準備開始</div><div class="subinstruction" id="subinstruction"></div>
 <div class="stimulus" id="stimulus"></div>
 <div id="choices" class="choices"></div>
@@ -71,10 +73,11 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 </main>
 <script>
 (()=>{'use strict';
-const VERSION='SF-Multitask-Attention-3.0', N=72, TIMEOUT=20000;
+const VERSION='SF-Multitask-Attention-3.1', N=72;
+const TIME_LIMITS=Object.freeze({text:10000,image:5000,math:5000});
 const $=id=>document.getElementById(id);
-const els={setup:$('setup'),taskPanel:$('taskPanel'),result:$('result'),pname:$('pname'),practiceBtn:$('practiceBtn'),startBtn:$('startBtn'),setupMessage:$('setupMessage'),modePill:$('modePill'),trialInfo:$('trialInfo'),blockInfo:$('blockInfo'),progressBar:$('progressBar'),taskInstruction:$('taskInstruction'),subinstruction:$('subinstruction'),stimulus:$('stimulus'),choices:$('choices'),feedback:$('feedback'),abortBtn:$('abortBtn'),resultPill:$('resultPill'),resultMessage:$('resultMessage'),allAccuracy:$('allAccuracy'),allMedian:$('allMedian'),allTimeout:$('allTimeout'),earlyAccuracy:$('earlyAccuracy'),lateAccuracy:$('lateAccuracy'),lateEarly:$('lateEarly'),sectionMetrics:$('sectionMetrics'),downloadAll:$('downloadAll'),downloadTrials:$('downloadTrials'),downloadSummary:$('downloadSummary'),restart:$('restart')};
-let sessionSeed=0,mode='idle',items=[],rowData=[],idx=0,sessionID='',participant='',startUTC='',endedUTC='',startPerf=0,stimOnset=0,timeoutID=null,nextID=null,invalidReason='',blurN=0,hiddenN=0,saved=false;
+const els={setup:$('setup'),taskPanel:$('taskPanel'),result:$('result'),pname:$('pname'),practiceBtn:$('practiceBtn'),startBtn:$('startBtn'),setupMessage:$('setupMessage'),modePill:$('modePill'),trialInfo:$('trialInfo'),blockInfo:$('blockInfo'),progressBar:$('progressBar'),timeLeft:$('timeLeft'),timeFill:$('timeFill'),taskInstruction:$('taskInstruction'),subinstruction:$('subinstruction'),stimulus:$('stimulus'),choices:$('choices'),feedback:$('feedback'),abortBtn:$('abortBtn'),resultPill:$('resultPill'),resultMessage:$('resultMessage'),allAccuracy:$('allAccuracy'),allMedian:$('allMedian'),allTimeout:$('allTimeout'),earlyAccuracy:$('earlyAccuracy'),lateAccuracy:$('lateAccuracy'),lateEarly:$('lateEarly'),sectionMetrics:$('sectionMetrics'),downloadAll:$('downloadAll'),downloadTrials:$('downloadTrials'),downloadSummary:$('downloadSummary'),restart:$('restart')};
+let sessionSeed=0,mode='idle',items=[],rowData=[],idx=0,sessionID='',participant='',startUTC='',endedUTC='',startPerf=0,stimOnset=0,deadlineMs=0,timeoutID=null,nextID=null,timerFrame=null,invalidReason='',blurN=0,hiddenN=0,saved=false;
 function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
 function randint(r,lo,hi){return lo+Math.floor(r()*(hi-lo+1))}function shuffle(r,arr){for(let j=arr.length-1;j>0;j--){let k=randint(r,0,j);[arr[j],arr[k]]=[arr[k],arr[j]]}return arr}
 // Each displayed target character and each image-contrast pair appears once per sitting.
@@ -265,20 +268,21 @@ function imageSvg(pairIndex,target){
  return '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color:#a8d3fa"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'+shape+'</g></svg>';
 }
 function view(section){els.setup.classList.toggle('hidden',section!=='setup');els.taskPanel.classList.toggle('hidden',section!=='task');els.result.classList.toggle('hidden',section!=='result');window.scrollTo({top:0,behavior:'instant'})}
-function clearScheduled(){clearTimeout(timeoutID);clearTimeout(nextID);timeoutID=null;nextID=null}
+function clearScheduled(){clearTimeout(timeoutID);clearTimeout(nextID);if(timerFrame!==null)cancelAnimationFrame(timerFrame);timeoutID=null;nextID=null;timerFrame=null}
+function paintTimer(){if(!stimOnset||!(mode==='practice'||mode==='running'))return;const remain=Math.max(0,deadlineMs-performance.now());const limit=TIME_LIMITS[items[idx].type];els.timeLeft.textContent=(remain/1000).toFixed(1)+' 秒';els.timeFill.style.width=(100*remain/limit)+'%';if(remain>0)timerFrame=requestAnimationFrame(paintTimer);else timerFrame=null}
 function begin(prac){clearScheduled();participant=els.pname.value.trim();if(!prac&&!participant){alert('請先填寫受試者姓名。');els.pname.focus();return}mode=prac?'practice':'running';rowData=[];sessionSeed=prac?427:makeSessionSeed();try{items=prac?buildPractice():buildMain(sessionSeed)}catch(e){mode='idle';els.setupMessage.textContent=e.message;return}idx=0;blurN=0;hiddenN=0;invalidReason='';saved=false;sessionID='ATT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);startUTC=new Date().toISOString();startPerf=performance.now();view('task');renderTrial()}
-function renderTrial(){clearScheduled();if(idx>=items.length){finish(false);return}const t=items[idx];const isPractice=mode==='practice';els.modePill.textContent=isPractice?'練習題（不計分）':'正式測驗';els.trialInfo.textContent=`第 ${idx+1} / ${items.length} 題`;els.blockInfo.textContent=({text:'文字辨識',image:'圖片搜尋',math:'簡單運算'})[t.type];els.progressBar.style.width=(100*idx/items.length)+'%';els.feedback.textContent='';els.stimulus.replaceChildren();els.choices.replaceChildren();els.taskInstruction.textContent=t.question;els.subinstruction.textContent=t.type==='image'?'請直接點擊格子中的不同圖案':t.type==='text'?'請判斷文字有無出現':'請在下方選出答案';
+function renderTrial(){clearScheduled();if(idx>=items.length){finish(false);return}const t=items[idx];const isPractice=mode==='practice';els.modePill.textContent=isPractice?'練習題（不計分）':'正式測驗';els.trialInfo.textContent=`第 ${idx+1} / ${items.length} 題`;els.blockInfo.textContent=({text:'文字辨識',image:'圖片搜尋',math:'簡單運算'})[t.type];els.progressBar.style.width=(100*idx/items.length)+'%';els.feedback.textContent='';stimOnset=0;deadlineMs=0;els.timeLeft.textContent=(TIME_LIMITS[t.type]/1000).toFixed(1)+' 秒';els.timeFill.style.width='100%';els.stimulus.replaceChildren();els.choices.replaceChildren();els.taskInstruction.textContent=t.question;els.subinstruction.textContent=t.type==='image'?'請直接點擊格子中的不同圖案':t.type==='text'?'請判斷文字有無出現':'請在下方選出答案';
 if(t.type==='text'){let g=document.createElement('div');g.className='textgrid';g.innerHTML=Array.from(t.characters).map(c=>'<span>'+esc(c)+'</span>').join('');els.stimulus.append(g);for(const opt of ['有','沒有'])addChoice(opt,opt)}
 if(t.type==='math'){let g=document.createElement('div');g.className='mathitem';g.textContent=t.left+' '+t.op+' '+t.right+' = ?';els.stimulus.append(g);for(const opt of t.options)addChoice(opt,opt)}
 if(t.type==='image'){let g=document.createElement('div');g.className='imagegrid';for(let j=0;j<36;j++){let btn=document.createElement('button');btn.type='button';btn.className='imagecell';btn.setAttribute('aria-label','第'+(j+1)+'格');btn.innerHTML=imageSvg(t.variant,j===t.position);btn.addEventListener('click',()=>record(String(j),'點擊'));g.append(btn)}els.stimulus.append(g)}
 // Two animation frames allow layout/paint before reaction timing begins.
-let shown=idx,stage=mode;els.stimulus.style.opacity='0.98';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(idx!==shown||mode!==stage)return;stimOnset=performance.now();els.stimulus.style.opacity='1';timeoutID=setTimeout(()=>record('','逾時'),TIMEOUT)}));
+let shown=idx,stage=mode;els.stimulus.style.opacity='0.98';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(idx!==shown||mode!==stage)return;stimOnset=performance.now();deadlineMs=stimOnset+TIME_LIMITS[t.type];els.stimulus.style.opacity='1';paintTimer();timeoutID=setTimeout(()=>record('','逾時',shown),TIME_LIMITS[t.type])}));
 }
 function addChoice(label,value){let b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>record(value,'點擊'));els.choices.append(b)}
-function record(ans,method){if(mode!=='practice'&&mode!=='running')return;if(!stimOnset)return;const t=items[idx];let now=performance.now(),rt=method==='逾時'?'':Math.max(0,Math.round(now-stimOnset)),correct=method!=='逾時'&&ans===t.correct;
-clearTimeout(timeoutID);timeoutID=null;
-rowData.push({index:idx+1,item_id:t.itemId,block:t.block,type:t.type,question:t.question,detail:t.detail,correct_answer:t.correct,answer:ans,correct:correct?1:0,timeout:method==='逾時'?1:0,rt_ms:rt,method,elapsed_ms:Math.round(now-startPerf)});
-stimOnset=0;els.choices.querySelectorAll('button').forEach(b=>b.disabled=true);els.stimulus.querySelectorAll('button').forEach(b=>b.disabled=true);
+function record(ans,method,expectedIdx=idx){if(mode!=='practice'&&mode!=='running')return;if(!stimOnset||idx!==expectedIdx)return;const t=items[idx];let now=performance.now();if(now>=deadlineMs){ans='';method='逾時'}const rt=method==='逾時'?'':Math.max(0,Math.round(now-stimOnset)),correct=method!=='逾時'&&ans===t.correct;
+clearTimeout(timeoutID);timeoutID=null;if(timerFrame!==null)cancelAnimationFrame(timerFrame);timerFrame=null;
+rowData.push({index:idx+1,item_id:t.itemId,block:t.block,type:t.type,question:t.question,detail:t.detail,time_limit_ms:TIME_LIMITS[t.type],correct_answer:t.correct,answer:ans,correct:correct?1:0,timeout:method==='逾時'?1:0,rt_ms:rt,method,elapsed_ms:Math.round(now-startPerf)});
+stimOnset=0;deadlineMs=0;els.timeLeft.textContent=method==='逾時'?'0.0 秒':'已作答';els.timeFill.style.width='0%';els.choices.querySelectorAll('button').forEach(b=>b.disabled=true);els.stimulus.querySelectorAll('button').forEach(b=>b.disabled=true);
 if(mode==='practice')els.feedback.textContent=correct?'答對了！':'正確答案：'+(t.type==='image'?'第'+(Number(t.correct)+1)+'格':t.correct);
 idx++;els.progressBar.style.width=(100*idx/items.length)+'%';nextID=setTimeout(()=>{if(mode==='running'||mode==='practice')renderTrial()},mode==='practice'?850:350)
 }
