@@ -27,7 +27,7 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 </head>
 <body>
 <main>
-<header><div class="eyebrow">高中生科展研究工具 · V2.0</div><h1>綜合注意力測驗</h1><p class="intro">文字辨識 × 圖片搜尋 × 簡單運算｜手機、平板、電腦皆可使用｜完成後下載 CSV 數據</p></header>
+<header><div class="eyebrow">高中生科展研究工具 · V3.0</div><h1>綜合注意力測驗</h1><p class="intro">文字辨識 × 圖片搜尋 × 簡單運算｜手機、平板、電腦皆可使用｜完成後下載 CSV 數據</p></header>
 <section class="panel" id="setup">
 <h2>測驗說明</h2>
 <div class="cards">
@@ -35,7 +35,7 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 <div class="card"><strong>② 圖片搜尋</strong><small>從圖案陣列中找出唯一不同的圖案，直接點選。測量視覺搜尋的正確率與速度。</small></div>
 <div class="card"><strong>③ 簡單運算</strong><small>完成兩數加減心算，選出答案。測量簡單運算正確率與作答速度。</small></div>
 </div>
-<p><strong>正式測驗：</strong>72題（每類24題），分成3個均衡階段，預計約6～12分鐘，實際時間依作答速度而異。每題設有20秒作答上限。先完成6題練習，再開始正式測驗。正式測驗不顯示對錯。</p>
+<p><strong>正式測驗：</strong>72題（每類24題），分成3個均衡階段，預計約6～12分鐘，實際時間依作答速度而異。每題設有20秒作答上限。先完成6題練習，再開始正式測驗。正式測驗不顯示對錯；每次從擴充題庫抽題，同一次測驗不會重複相同題目。</p>
 <div><label for="pname">受試者姓名（正式測驗必填）</label><input id="pname" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="輸入姓名"></div>
 <div class="btnrow"><button id="practiceBtn">開始6題練習</button><button id="startBtn" class="primary">開始正式72題測驗</button></div>
 <p id="setupMessage" role="status" class="note"></p>
@@ -65,45 +65,208 @@ footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abc
 </div>
 <h3>三類任務分開計算</h3><div class="sectionmetrics" id="sectionMetrics"></div>
 <div class="btnrow"><button class="primary" id="downloadAll">下載完整研究資料 CSV（推薦）</button><button id="downloadTrials">下載逐題紀錄 CSV</button><button id="downloadSummary">下載一人一列摘要 CSV</button><button id="restart">重新開始</button></div>
-<p class="note">完整研究資料為每題一列，並包含該次測驗摘要，方便後續用 Excel 統計。原始資料僅存於目前頁面；離開前請下載。若測驗被中止，資料會標記為無效，正式研究應排除或依事先訂定規則處理。</p>
+
 </section>
-<section class="panel" id="methods">
-<h2>科展分析方式與限制</h2>
-<ul>
-<li><strong>文字：</strong>正確率、答對題反應時間中位數；可能受識字、閱讀能力及視覺搜尋能力影響。</li>
-<li><strong>圖片：</strong>正確率、答對題反應時間中位數；可能受視覺能力、螢幕尺寸與手眼協調影響。</li>
-<li><strong>運算：</strong>正確率、答對題反應時間中位數；也受數學熟練度、計算策略影響。</li>
-<li><strong>表現隨時間變化：</strong>每個階段包含文字、圖片與運算各8題，比較第1階段與第3階段的正確率或答對反應時間。這只是注意力持續表現的探索性指標。</li>
-<li><strong>研究建議：</strong>統一施測裝置、瀏覽器、環境、時間與說明；先做預試並檢查重測信度。每類24題可能出現天花板效應，需要預試確認題目難度。</li>
-</ul>
-<details><summary>為什麼不再標示「PVT-10 專注力分數」？</summary><p>原本PVT-10是簡單視覺刺激反應測驗；本版本加入文字處理、視覺搜尋與運算，涉及不同認知歷程，因此不能套用PVT反應時間≥500毫秒的遲緩定義，也無法將三類反應時間直接平均成已驗證的注意力分數。本工具不能作為心理或醫療診斷。</p></details>
-<p class="note">測驗順序與題目配置由固定版本種子產生，供所有受試者使用相同題組。反應時間由瀏覽器 <code>performance.now()</code> 估計，並非硬體校正時間；不同設備與操作方式的RT未必可直接比較。</p>
-</section>
-<footer>科展綜合注意力測驗 · V2.0 · 本機 CSV 下載 · 無自動上傳</footer>
+
 </main>
 <script>
 (()=>{'use strict';
-const VERSION='SF-Multitask-Attention-2.0', SEED=20261218, N=72, TIMEOUT=20000;
+const VERSION='SF-Multitask-Attention-3.0', N=72, TIMEOUT=20000;
 const $=id=>document.getElementById(id);
-const els={setup:$('setup'),taskPanel:$('taskPanel'),result:$('result'),methods:$('methods'),pname:$('pname'),practiceBtn:$('practiceBtn'),startBtn:$('startBtn'),setupMessage:$('setupMessage'),modePill:$('modePill'),trialInfo:$('trialInfo'),blockInfo:$('blockInfo'),progressBar:$('progressBar'),taskInstruction:$('taskInstruction'),subinstruction:$('subinstruction'),stimulus:$('stimulus'),choices:$('choices'),feedback:$('feedback'),abortBtn:$('abortBtn'),resultPill:$('resultPill'),resultMessage:$('resultMessage'),allAccuracy:$('allAccuracy'),allMedian:$('allMedian'),allTimeout:$('allTimeout'),earlyAccuracy:$('earlyAccuracy'),lateAccuracy:$('lateAccuracy'),lateEarly:$('lateEarly'),sectionMetrics:$('sectionMetrics'),downloadAll:$('downloadAll'),downloadTrials:$('downloadTrials'),downloadSummary:$('downloadSummary'),restart:$('restart')};
-let mode='idle',items=[],rowData=[],idx=0,sessionID='',participant='',startUTC='',endedUTC='',startPerf=0,stimOnset=0,timeoutID=null,nextID=null,invalidReason='',blurN=0,hiddenN=0,saved=false;
+const els={setup:$('setup'),taskPanel:$('taskPanel'),result:$('result'),pname:$('pname'),practiceBtn:$('practiceBtn'),startBtn:$('startBtn'),setupMessage:$('setupMessage'),modePill:$('modePill'),trialInfo:$('trialInfo'),blockInfo:$('blockInfo'),progressBar:$('progressBar'),taskInstruction:$('taskInstruction'),subinstruction:$('subinstruction'),stimulus:$('stimulus'),choices:$('choices'),feedback:$('feedback'),abortBtn:$('abortBtn'),resultPill:$('resultPill'),resultMessage:$('resultMessage'),allAccuracy:$('allAccuracy'),allMedian:$('allMedian'),allTimeout:$('allTimeout'),earlyAccuracy:$('earlyAccuracy'),lateAccuracy:$('lateAccuracy'),lateEarly:$('lateEarly'),sectionMetrics:$('sectionMetrics'),downloadAll:$('downloadAll'),downloadTrials:$('downloadTrials'),downloadSummary:$('downloadSummary'),restart:$('restart')};
+let sessionSeed=0,mode='idle',items=[],rowData=[],idx=0,sessionID='',participant='',startUTC='',endedUTC='',startPerf=0,stimOnset=0,timeoutID=null,nextID=null,invalidReason='',blurN=0,hiddenN=0,saved=false;
 function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
 function randint(r,lo,hi){return lo+Math.floor(r()*(hi-lo+1))}function shuffle(r,arr){for(let j=arr.length-1;j>0;j--){let k=randint(r,0,j);[arr[j],arr[k]]=[arr[k],arr[j]]}return arr}
-const TEXTSETS=[{t:'晴',d:'睛情清請精靖靜菁蜻青'},{t:'辨',d:'辯辮辦瓣辟辜辛辭辭'},{t:'未',d:'末朱本木禾來米東果'},{t:'己',d:'已巳記紀起忌改杞岂'},{t:'土',d:'士王工干丰午牛生主'}];
-function textItem(r,b,i){let set=TEXTSETS[randint(r,0,TEXTSETS.length-1)];let pool=Array.from(set.d).filter(x=>x!==set.t);const has=(i%2===0);let a=Array.from({length:40},()=>pool[randint(r,0,pool.length-1)]);if(has)a[randint(r,0,39)]=set.t;return {type:'text',block:b,correct:has?'有':'沒有',target:set.t,characters:a.join(''),question:'找出「'+set.t+'」是否出現',detail:'40字／'+(has?'有':'無')+'目標'}}
-function imageItem(r,b,i){let kind=randint(r,0,3),pos=randint(r,0,35);return {type:'image',block:b,correct:String(pos),position:pos,variant:kind,question:'找出唯一不同的圖案，直接點選它',detail:'第'+(pos+1)+'格／圖形組'+kind}}
-function mathItem(r,b,i){let plus=i%2===0;let a=randint(r,14,39),z=randint(r,3,9),correct=plus?a+z:a-z;let opts=new Set([correct]);for(let tryNo=0;opts.size<4&&tryNo<200;tryNo++){let v=correct+randint(r,-8,8);if(v>=0&&v!==correct)opts.add(v)}if(opts.size<4){for(let v=correct+1;opts.size<4;v++)opts.add(v)}return {type:'math',block:b,correct:String(correct),left:a,right:z,op:plus?'+':'−',options:shuffle(r,Array.from(opts).map(String)),question:'請選出正確的計算結果',detail:a+(plus?'+':'-')+z}}
-function buildMain(){let r=mulberry32(SEED),all=[];for(let block=1;block<=3;block++){let b=[];for(let j=0;j<8;j++)b.push(textItem(r,block,j+block*8),imageItem(r,block,j+block*8),mathItem(r,block,j+block*8));all.push(...shuffle(r,b))}return all}
-function buildPractice(){let r=mulberry32(427);let out=[];for(let i=0;i<2;i++)out.push(textItem(r,0,i),imageItem(r,0,i),mathItem(r,0,i));return out}
+// Each displayed target character and each image-contrast pair appears once per sitting.
+const TEXTSETS=[
+['晴','睛情清請精靖靜菁蜻青'],['辨','辯辮辦瓣辛辭辟班斑'],['未','末朱本木禾來米東果'],['己','已巳記紀起忌改杞'] ,
+['土','士王工干丰午牛生主'],['日','目白田旦舊晶昌'],['貝','見頁員負貧則賀'],['候','侯喉猴篌'],
+['侍','待持詩時寺恃峙'],['烏','鳥島鳴嗚塢'],['幸','辛辜宰章莘'],['石','右古君舌拓砧'],
+['千','干午牛升平年'],['大','太犬天夫央夭'],['自','目白百首息咱'],['同','周向尚問洞'],
+['杏','呆杲困李香查'],['密','蜜宓秘寧'],['福','幅副富蝠輻'],['崇','祟宗棕'],
+['摘','滴敵嫡鏑'],['擇','澤譯驛釋'],['津','律建健'],['植','值殖置埴'],
+['搏','博傅膊薄'],['儒','需濡孺懦'],['暖','緩援媛煖'],['概','慨溉既暨'],
+['微','徵徽薇'],['睛','晴情清請精青'],['轉','傳磚專'],['讀','贖續瀆'],
+['影','景彰彭'],['題','提堤踢'],['境','鏡竟競'],['僅','勤謹瑾'],
+['慢','漫蔓幔'],['誠','城成盛'],['橋','嬌僑矯'],['藍','籃蘭覽'],
+['臉','險檢驗'],['鋼','綱剛岡'],['館','管棺官'],['觀','歡灌權'],
+['晴','清睛情請蜻'],['旁','傍膀榜'],['複','復腹覆'],['票','漂飄標'],
+['陣','陳車軌'],['察','擦祭'],['窗','窓窘'],['輸','偷愉愈'],
+['輪','論倫綸'],['摸','模膜漠'],['程','呈逞'],['盒','合盆盍'],
+['舊','臼鼠日'],['鷹','應膺'],['辨','辮辯瓣辦'],['黏','點粘'],
+['運','遠連'],['類','頰顆'],['請','清情晴睛'],['陶','淘萄'],
+['始','抬治怡'],['睜','掙錚爭'],['爭','箏淨睜'],['培','陪賠部'],
+['楊','揚陽湯'],['澄','橙登瞪'],['壞','懷環還'],['潔','結絜'],
+['影','景彭彰'],['精','睛晴菁清'],['開','關閃閒'],['堅','監豎緊'],
+['形','型刑邢'],['間','閒問聞'],['捲','卷倦圈'],['額','顏頷願'],
+['操','燥躁噪'],['考','老孝'],['秋','秒和利'],['航','杭抗'],
+['假','暇瑕遐'],['想','相箱廂'],['璃','離籬灕'],['誘','透秀'],
+['聽','廳'],['增','曾憎贈'],['濕','溼顯'],['線','錢淺踐'],
+['滿','瞞蹣'],['辨','辯瓣辮'],['運','遠連'],['據','劇鋸'],
+['融','隔鬲'],['請','情清睛'],['量','童重'],['處','慮虛'],
+['雜','集雄'],['恩','思因'],['象','像橡'],['認','忍刃'],
+];
+// One key per target glyph; never display the same target twice in one session.
+const DISTINCT_TEXTSETS=Array.from(new Map(TEXTSETS.map(([t,d])=>[t,{t,d}])).values())
+  .filter(({t,d})=>Array.from(new Set(Array.from(d))).filter(x=>x!==t).length>=3);
+function textItem(r,b,i,set){
+ const pool=Array.from(new Set(Array.from(set.d))).filter(x=>x!==set.t);
+ const has=i%2===0;
+ let chars=Array.from({length:40},()=>pool[randint(r,0,pool.length-1)]);
+ if(has)chars[randint(r,0,39)]=set.t;
+ return {type:'text',itemId:'T-'+set.t,block:b,correct:has?'有':'沒有',target:set.t,
+ characters:chars.join(''),question:'找出「'+set.t+'」是否出現',detail:'40字／'+(has?'有':'無')+'目標'};
+}
+// Expanded graphic bank.  Each pair is a distinct target/distractor contrast.
+const SHAPES={
+ circle:'<circle cx="30" cy="30" r="17"/>',
+ 'circle-gap':'<circle cx="30" cy="30" r="17" stroke-dasharray="73 34" transform="rotate(-40 30 30)"/>',
+ 'circle-dot':'<circle cx="30" cy="30" r="17"/><circle cx="30" cy="30" r="4" fill="currentColor" stroke="none"/>',
+ 'circle-dot-top':'<circle cx="30" cy="30" r="17"/><circle cx="30" cy="18" r="4" fill="currentColor" stroke="none"/>',
+ 'circle-dot-bottom':'<circle cx="30" cy="30" r="17"/><circle cx="30" cy="42" r="4" fill="currentColor" stroke="none"/>',
+ 'circle-dot-left':'<circle cx="30" cy="30" r="17"/><circle cx="18" cy="30" r="4" fill="currentColor" stroke="none"/>',
+ 'circle-dot-right':'<circle cx="30" cy="30" r="17"/><circle cx="42" cy="30" r="4" fill="currentColor" stroke="none"/>',
+ 'circle-small':'<circle cx="30" cy="30" r="11"/>',
+ 'circle-double':'<circle cx="30" cy="30" r="19"/><circle cx="30" cy="30" r="9"/>',
+ 'circle-triple':'<circle cx="30" cy="30" r="21"/><circle cx="30" cy="30" r="13"/><circle cx="30" cy="30" r="5"/>',
+ square:'<rect x="13" y="13" width="34" height="34" rx="1"/>',
+ 'square-round':'<rect x="13" y="13" width="34" height="34" rx="12"/>',
+ 'square-dot':'<rect x="13" y="13" width="34" height="34" rx="1"/><circle cx="30" cy="30" r="4" fill="currentColor" stroke="none"/>',
+ 'square-small':'<rect x="19" y="19" width="22" height="22"/>',
+ diamond:'<path d="M30 10 L50 30 L30 50 L10 30 Z"/>',
+ 'diamond-dot':'<path d="M30 10 L50 30 L30 50 L10 30 Z"/><circle cx="30" cy="30" r="4" fill="currentColor" stroke="none"/>',
+ 'diamond-small':'<path d="M30 18 L42 30 L30 42 L18 30 Z"/>',
+ 'tri-up':'<path d="M30 12 L49 46 L11 46 Z"/>',
+ 'tri-down':'<path d="M11 14 L49 14 L30 48 Z"/>',
+ 'tri-left':'<path d="M12 30 L47 12 L47 48 Z"/>',
+ 'tri-right':'<path d="M48 30 L13 12 L13 48 Z"/>',
+ 'tri-dot':'<path d="M30 12 L49 46 L11 46 Z"/><circle cx="30" cy="34" r="4" fill="currentColor" stroke="none"/>',
+ plus:'<path d="M30 11 V49 M11 30 H49"/>',
+ cross:'<path d="M16 16 L44 44 M44 16 L16 44"/>',
+ 'plus-dot':'<path d="M30 11 V49 M11 30 H49"/><circle cx="30" cy="30" r="5" fill="currentColor" stroke="none"/>',
+ 'line-h':'<path d="M11 30 H49"/>', 'line-v':'<path d="M30 11 V49"/>',
+ slash:'<path d="M12 48 L48 12"/>',backslash:'<path d="M12 12 L48 48"/>',
+ 'chev-l':'<path d="M40 12 L20 30 L40 48"/>','chev-r':'<path d="M20 12 L40 30 L20 48"/>',
+ 'chev-u':'<path d="M12 40 L30 20 L48 40"/>','chev-d':'<path d="M12 20 L30 40 L48 20"/>',
+ 'arrow-u':'<path d="M30 47 V14 M17 27 L30 14 L43 27"/>','arrow-d':'<path d="M30 13 V46 M17 33 L30 46 L43 33"/>',
+ 'arrow-l':'<path d="M47 30 H14 M27 17 L14 30 L27 43"/>','arrow-r':'<path d="M13 30 H46 M33 17 L46 30 L33 43"/>',
+ 'bars2':'<path d="M21 14 V46 M39 14 V46"/>','bars3':'<path d="M15 14 V46 M30 14 V46 M45 14 V46"/>',
+ 'dots-h':'<circle cx="19" cy="30" r="6"/><circle cx="41" cy="30" r="6"/>',
+ 'dots-v':'<circle cx="30" cy="19" r="6"/><circle cx="30" cy="41" r="6"/>',
+ 'dots3':'<circle cx="16" cy="30" r="5"/><circle cx="30" cy="30" r="5"/><circle cx="44" cy="30" r="5"/>',
+ 'dots4':'<circle cx="15" cy="30" r="4"/><circle cx="25" cy="30" r="4"/><circle cx="35" cy="30" r="4"/><circle cx="45" cy="30" r="4"/>',
+ 'corner-tl':'<path d="M14 46 V14 H46"/>','corner-tr':'<path d="M14 14 H46 V46"/>',
+ 'corner-bl':'<path d="M14 14 V46 H46"/>','corner-br':'<path d="M46 14 V46 H14"/>',
+ 'semic-u':'<path d="M12 39 A18 18 0 0 1 48 39"/>','semic-d':'<path d="M12 21 A18 18 0 0 0 48 21"/>',
+ 'c-left':'<path d="M45 17 A19 19 0 1 0 45 43"/>','c-right':'<path d="M15 17 A19 19 0 1 1 15 43"/>',
+ 't-up':'<path d="M12 15 H48 M30 15 V48"/>','t-down':'<path d="M12 45 H48 M30 12 V45"/>',
+ 'flag-l':'<path d="M36 11 V49 M36 15 H15 L22 27 H36"/>',
+ 'flag-r':'<path d="M24 11 V49 M24 15 H45 L38 27 H24"/>',
+ 'clock3':'<circle cx="30" cy="30" r="20"/><path d="M30 17 V30 H42"/>',
+ 'clock9':'<circle cx="30" cy="30" r="20"/><path d="M30 17 V30 H18"/>',
+ 'clock6':'<circle cx="30" cy="30" r="20"/><path d="M30 30 V43"/>',
+ 'clock12':'<circle cx="30" cy="30" r="20"/><path d="M30 30 V17"/>',
+ 'hex':'<path d="M20 10 L40 10 L50 30 L40 50 L20 50 L10 30 Z"/>',
+ 'pent':'<path d="M30 9 L50 25 L43 49 L17 49 L10 25 Z"/>',
+ 'star4':'<path d="M30 8 L37 23 L52 30 L37 37 L30 52 L23 37 L8 30 L23 23 Z"/>',
+ 'star5':'<path d="M30 8 L37 23 L53 23 L40 33 L45 50 L30 40 L15 50 L20 33 L7 23 L23 23 Z"/>',
+ 'grid2':'<path d="M13 13 H47 V47 H13 Z M30 13 V47 M13 30 H47"/>',
+ 'grid4':'<path d="M13 13 H47 V47 H13 Z M25 13 V47 M36 13 V47 M13 25 H47 M13 36 H47"/>',
+ 'equal':'<path d="M14 23 H46 M14 37 H46"/>','notequal':'<path d="M14 23 H46 M14 37 H46 M39 13 L21 47"/>',
+ 'bracket-l':'<path d="M38 12 H20 V48 H38"/>','bracket-r':'<path d="M22 12 H40 V48 H22"/>',
+ 'hourglass':'<path d="M15 13 H45 L19 47 H41 L15 13 M19 47 H45"/>',
+ 'bowtie':'<path d="M14 16 L46 44 L46 16 L14 44 Z"/>',
+ 'v-up':'<path d="M12 15 L30 45 L48 15"/>','v-down':'<path d="M12 45 L30 15 L48 45"/>',
+ 'doublering':'<circle cx="23" cy="30" r="14"/><circle cx="37" cy="30" r="14"/>',
+ 'single-ring':'<circle cx="30" cy="30" r="19"/>',
+ 'zigzag-l':'<path d="M14 15 L27 30 L14 45 L27 45"/>','zigzag-r':'<path d="M46 15 L33 30 L46 45 L33 45"/>',
+};
+const IMAGEPAIRS=[
+['circle','circle-gap'],['tri-up','tri-down'],['square','diamond'],['plus','cross'],
+['circle','circle-dot'],['square','square-dot'],['arrow-u','arrow-d'],['arrow-l','arrow-r'],
+['line-h','line-v'],['bars2','bars3'],['dots-h','dots-v'],['chev-l','chev-r'],
+['chev-u','chev-d'],['hex','pent'],['square','square-round'],['tri-up','tri-dot'],
+['diamond','diamond-dot'],['star4','star5'],['corner-tl','corner-tr'],['corner-bl','corner-br'],
+['c-left','c-right'],['t-up','t-down'],['slash','backslash'],['plus','plus-dot'],
+['circle-dot-left','circle-dot-right'],['circle-dot-top','circle-dot-bottom'],
+['flag-l','flag-r'],['clock3','clock9'],['clock6','clock12'],['dots3','dots4'],
+['grid2','grid4'],['equal','notequal'],['bracket-l','bracket-r'],['v-up','v-down'],
+['single-ring','doublering'],['zigzag-l','zigzag-r'],['circle','circle-small'],
+['diamond','diamond-small'],['circle-double','circle-triple'],['tri-left','tri-right'],
+['square','square-small'],['semic-u','semic-d'],['circle-dot-left','circle-dot-top'],
+['clock3','clock6'],['chev-l','chev-u'],['line-h','slash'],['arrow-r','arrow-u'],
+];
+function imageItem(r,b,pairIndex,pos){
+ return {type:'image',itemId:'I-'+pairIndex,block:b,correct:String(pos),
+ position:pos,variant:pairIndex,question:'找出唯一不同的圖案，直接點選它',
+ detail:'圖形組'+pairIndex+'／第'+(pos+1)+'格'};
+}
+function mathItem(r,b,j,usedMath,usedAnswers){
+ let plus=j%2===0,level=Math.floor(j/2)%3;
+ const bands=[[16,37,3,9],[29,68,7,19],[49,96,12,29]];
+ let [alo,ahi,blo,bhi]=bands[level];
+ for(let tries=0;tries<2000;tries++){
+  let a=randint(r,alo,ahi),z=randint(r,blo,bhi),answer=plus?a+z:a-z;
+  let key=a+(plus?'+':'-')+z;
+  if(answer<0||usedMath.has(key)||usedAnswers.has(answer))continue;
+  usedMath.add(key);usedAnswers.add(answer);
+  const options=new Set([answer]);
+  for(let n=0;options.size<4&&n<100;n++){
+   const delta=randint(r,-12,12),option=answer+delta;
+   if(option>=0&&delta!==0)options.add(option);
+  }
+  for(let offset=1;options.size<4;offset++)options.add(answer+offset);
+  return {type:'math',itemId:'M-'+key,block:b,correct:String(answer),left:a,right:z,
+    op:plus?'+':'−',options:shuffle(r,[...options].map(String)),
+    question:'請選出正確的計算結果',detail:key};
+ }
+ throw Error('運算題庫產生失敗');
+}
+function makeSessionSeed(){
+ if(globalThis.crypto&&typeof crypto.getRandomValues==='function'){
+  const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]||1;
+ }
+ return ((Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0)||1;
+}
+function buildMain(seed){
+ const r=mulberry32(seed), all=[], usedMath=new Set(),usedAnswers=new Set();
+ // Reserve practice targets, so practice and the formal test don't repeat a target or graphic pair.
+ const textBank=shuffle(r,DISTINCT_TEXTSETS.filter(s=>!['晴','辨','未'].includes(s.t)).slice());
+ const imageBank=shuffle(r,IMAGEPAIRS.map((_,i)=>i).filter(i=>i>=3));
+ const imagePositions=shuffle(r,Array.from({length:36},(_,i)=>i));
+ if(textBank.length<24||imageBank.length<24)throw Error('題庫不足，無法產生72道不重複題目。');
+ for(let block=1;block<=3;block++){
+  const batch=[];
+  for(let j=0;j<8;j++){
+   let offset=(block-1)*8+j;
+   batch.push(textItem(r,block,j,textBank[offset]));
+   batch.push(imageItem(r,block,imageBank[offset],imagePositions[offset]));
+   batch.push(mathItem(r,block,j,usedMath,usedAnswers));
+  }
+  all.push(...shuffle(r,batch));
+ }
+ const ids=all.map(t=>t.itemId);
+ if(ids.length!==N||new Set(ids).size!==N)throw Error('題庫檢查失敗：正式測驗存在重複題目。');
+ return all;
+}
+function buildPractice(){
+ const r=mulberry32(427),usedMath=new Set(),usedAnswers=new Set(),out=[];
+ for(let i=0;i<2;i++){
+  out.push(textItem(r,0,i,DISTINCT_TEXTSETS[i]));
+  out.push(imageItem(r,0,i,i));
+  out.push(mathItem(r,0,i,usedMath,usedAnswers));
+ }
+ return out;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function imageSvg(type,target){const common='fill="none" stroke="#a8d3fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';let shape='';if(type===0)shape=target?'<circle cx="30" cy="30" r="17" stroke-dasharray="76 35" transform="rotate(-45 30 30)"/>':'<circle cx="30" cy="30" r="17"/>';
-if(type===1)shape=target?'<path d="M12 38 L30 15 L48 38 Z"/>':'<path d="M12 21 L30 44 L48 21 Z"/>';
-if(type===2)shape=target?'<path d="M30 12 L48 30 L30 48 L12 30 Z"/>':'<rect x="13" y="13" width="34" height="34" rx="1"/>';
-if(type===3)shape=target?'<path d="M30 10 V50 M10 30 H50"/>':'<path d="M17 17 L43 43 M43 17 L17 43"/>';
-return '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g '+common+'>'+shape+'</g></svg>'}
-function view(section){els.setup.classList.toggle('hidden',section!=='setup');els.taskPanel.classList.toggle('hidden',section!=='task');els.result.classList.toggle('hidden',section!=='result');els.methods.classList.toggle('hidden',section==='task');window.scrollTo({top:0,behavior:'instant'})}
+function imageSvg(pairIndex,target){
+ const pair=IMAGEPAIRS[pairIndex];
+ const shape=SHAPES[pair[target?1:0]];
+ return '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color:#a8d3fa"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'+shape+'</g></svg>';
+}
+function view(section){els.setup.classList.toggle('hidden',section!=='setup');els.taskPanel.classList.toggle('hidden',section!=='task');els.result.classList.toggle('hidden',section!=='result');window.scrollTo({top:0,behavior:'instant'})}
 function clearScheduled(){clearTimeout(timeoutID);clearTimeout(nextID);timeoutID=null;nextID=null}
-function begin(prac){clearScheduled();participant=els.pname.value.trim();if(!prac&&!participant){alert('請先填寫受試者姓名。');els.pname.focus();return}mode=prac?'practice':'running';rowData=[];items=prac?buildPractice():buildMain();idx=0;blurN=0;hiddenN=0;invalidReason='';saved=false;sessionID='ATT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);startUTC=new Date().toISOString();startPerf=performance.now();view('task');renderTrial()}
+function begin(prac){clearScheduled();participant=els.pname.value.trim();if(!prac&&!participant){alert('請先填寫受試者姓名。');els.pname.focus();return}mode=prac?'practice':'running';rowData=[];sessionSeed=prac?427:makeSessionSeed();try{items=prac?buildPractice():buildMain(sessionSeed)}catch(e){mode='idle';els.setupMessage.textContent=e.message;return}idx=0;blurN=0;hiddenN=0;invalidReason='';saved=false;sessionID='ATT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);startUTC=new Date().toISOString();startPerf=performance.now();view('task');renderTrial()}
 function renderTrial(){clearScheduled();if(idx>=items.length){finish(false);return}const t=items[idx];const isPractice=mode==='practice';els.modePill.textContent=isPractice?'練習題（不計分）':'正式測驗';els.trialInfo.textContent=`第 ${idx+1} / ${items.length} 題`;els.blockInfo.textContent=({text:'文字辨識',image:'圖片搜尋',math:'簡單運算'})[t.type];els.progressBar.style.width=(100*idx/items.length)+'%';els.feedback.textContent='';els.stimulus.replaceChildren();els.choices.replaceChildren();els.taskInstruction.textContent=t.question;els.subinstruction.textContent=t.type==='image'?'請直接點擊格子中的不同圖案':t.type==='text'?'請判斷文字有無出現':'請在下方選出答案';
 if(t.type==='text'){let g=document.createElement('div');g.className='textgrid';g.innerHTML=Array.from(t.characters).map(c=>'<span>'+esc(c)+'</span>').join('');els.stimulus.append(g);for(const opt of ['有','沒有'])addChoice(opt,opt)}
 if(t.type==='math'){let g=document.createElement('div');g.className='mathitem';g.textContent=t.left+' '+t.op+' '+t.right+' = ?';els.stimulus.append(g);for(const opt of t.options)addChoice(opt,opt)}
@@ -114,16 +277,16 @@ let shown=idx,stage=mode;els.stimulus.style.opacity='0.98';requestAnimationFrame
 function addChoice(label,value){let b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>record(value,'點擊'));els.choices.append(b)}
 function record(ans,method){if(mode!=='practice'&&mode!=='running')return;if(!stimOnset)return;const t=items[idx];let now=performance.now(),rt=method==='逾時'?'':Math.max(0,Math.round(now-stimOnset)),correct=method!=='逾時'&&ans===t.correct;
 clearTimeout(timeoutID);timeoutID=null;
-rowData.push({index:idx+1,block:t.block,type:t.type,question:t.question,detail:t.detail,correct_answer:t.correct,answer:ans,correct:correct?1:0,timeout:method==='逾時'?1:0,rt_ms:rt,method,elapsed_ms:Math.round(now-startPerf)});
+rowData.push({index:idx+1,item_id:t.itemId,block:t.block,type:t.type,question:t.question,detail:t.detail,correct_answer:t.correct,answer:ans,correct:correct?1:0,timeout:method==='逾時'?1:0,rt_ms:rt,method,elapsed_ms:Math.round(now-startPerf)});
 stimOnset=0;els.choices.querySelectorAll('button').forEach(b=>b.disabled=true);els.stimulus.querySelectorAll('button').forEach(b=>b.disabled=true);
 if(mode==='practice')els.feedback.textContent=correct?'答對了！':'正確答案：'+(t.type==='image'?'第'+(Number(t.correct)+1)+'格':t.correct);
 idx++;els.progressBar.style.width=(100*idx/items.length)+'%';nextID=setTimeout(()=>{if(mode==='running'||mode==='practice')renderTrial()},mode==='practice'?850:350)
 }
 function abort(message){if(mode==='running'){invalidReason=message||'受試者中止';finish(true)}else if(mode==='practice'){clearScheduled();mode='idle';view('setup');els.setupMessage.textContent='練習已中止。'}}
 function finish(aborted){clearScheduled();const wasPractice=mode==='practice';if(wasPractice){mode='idle';view('setup');els.setupMessage.textContent='6題練習完成！可開始正式72題測驗。';return}
-if(mode!=='running')return;mode='done';endedUTC=new Date().toISOString();if(aborted&&!invalidReason)invalidReason='未完成測驗';view('result');const sum=makeSummary();els.resultPill.textContent=aborted?'已中止／資料無效':'已完成';els.resultMessage.textContent=(aborted?'測驗未完成；請勿納入正式分析。':'已完成72題，請立刻下載完整研究資料CSV。')+' 未儲存至網路伺服器。';els.allAccuracy.textContent=fmt(sum.accuracy_pct)+'%';els.allMedian.textContent=fmt(sum.correct_rt_median_ms,0)+' ms';els.allTimeout.textContent=String(sum.timeout_count);els.earlyAccuracy.textContent=fmt(sum.block1_accuracy_pct)+'%';els.lateAccuracy.textContent=fmt(sum.block3_accuracy_pct)+'%';els.lateEarly.textContent=(Number.isFinite(sum.block3_minus_block1_accuracy_pp)?(sum.block3_minus_block1_accuracy_pp>0?'+':'')+fmt(sum.block3_minus_block1_accuracy_pp):'—')+' pp';els.sectionMetrics.innerHTML=['text','image','math'].map((k,i)=>'<div class="card"><strong>'+['文字辨識','圖片搜尋','簡單運算'][i]+'</strong><p>正確率：'+fmt(sum[k+'_accuracy_pct'])+'%</p><p>正確題中位數：'+fmt(sum[k+'_correct_rt_median_ms'],0)+' ms</p><p>答對：'+sum[k+'_correct_n']+' / '+sum[k+'_n']+' 題</p></div>').join('')}
+if(mode!=='running')return;mode='done';endedUTC=new Date().toISOString();if(aborted&&!invalidReason)invalidReason='未完成測驗';view('result');const sum=makeSummary();els.resultPill.textContent=aborted?'已中止／資料無效':'已完成';els.resultMessage.textContent=aborted?'測驗未完成；資料無效。':'';els.resultMessage.classList.toggle('hidden',!aborted);els.allAccuracy.textContent=fmt(sum.accuracy_pct)+'%';els.allMedian.textContent=fmt(sum.correct_rt_median_ms,0)+' ms';els.allTimeout.textContent=String(sum.timeout_count);els.earlyAccuracy.textContent=fmt(sum.block1_accuracy_pct)+'%';els.lateAccuracy.textContent=fmt(sum.block3_accuracy_pct)+'%';els.lateEarly.textContent=(Number.isFinite(sum.block3_minus_block1_accuracy_pp)?(sum.block3_minus_block1_accuracy_pp>0?'+':'')+fmt(sum.block3_minus_block1_accuracy_pp):'—')+' pp';els.sectionMetrics.innerHTML=['text','image','math'].map((k,i)=>'<div class="card"><strong>'+['文字辨識','圖片搜尋','簡單運算'][i]+'</strong><p>正確率：'+fmt(sum[k+'_accuracy_pct'])+'%</p><p>正確題中位數：'+fmt(sum[k+'_correct_rt_median_ms'],0)+' ms</p><p>答對：'+sum[k+'_correct_n']+' / '+sum[k+'_n']+' 題</p></div>').join('')}
 function median(a){if(!a.length)return NaN;let c=[...a].sort((x,y)=>x-y),mid=Math.floor(c.length/2);return c.length%2?c[mid]:(c[mid-1]+c[mid])/2}function fmt(n,d=1){return Number.isFinite(n)?n.toFixed(d):'—'}function ratio(rows){return rows.length?100*rows.filter(r=>r.correct).length/rows.length:NaN}
-function makeSummary(){const all=rowData,b1=all.filter(r=>r.block===1),b3=all.filter(r=>r.block===3),correctRT=arr=>median(arr.filter(r=>r.correct).map(r=>r.rt_ms));let s={version:VERSION,seed:SEED,session_id:sessionID,participant_name:participant,started_utc:startUTC,ended_utc:endedUTC,completed:all.length===N&&invalidReason===''?1:0,invalid_reason:invalidReason,trial_n:all.length,correct_n:all.filter(r=>r.correct).length,accuracy_pct:ratio(all),timeout_count:all.filter(r=>r.timeout).length,correct_rt_median_ms:correctRT(all),block1_accuracy_pct:ratio(b1),block3_accuracy_pct:ratio(b3),block3_minus_block1_accuracy_pp:ratio(b3)-ratio(b1),block1_correct_rt_median_ms:correctRT(b1),block3_correct_rt_median_ms:correctRT(b3),block3_minus_block1_correct_rt_ms:correctRT(b3)-correctRT(b1),blur_n:blurN,hidden_n:hiddenN,device_width_px:screen.width,device_height_px:screen.height,user_agent:navigator.userAgent};for(const k of ['text','image','math']){const a=all.filter(r=>r.type===k);s[k+'_n']=a.length;s[k+'_correct_n']=a.filter(r=>r.correct).length;s[k+'_accuracy_pct']=ratio(a);s[k+'_correct_rt_median_ms']=correctRT(a)}return s}
+function makeSummary(){const all=rowData,b1=all.filter(r=>r.block===1),b3=all.filter(r=>r.block===3),correctRT=arr=>median(arr.filter(r=>r.correct).map(r=>r.rt_ms));let s={version:VERSION,seed:sessionSeed,session_id:sessionID,participant_name:participant,started_utc:startUTC,ended_utc:endedUTC,completed:all.length===N&&invalidReason===''?1:0,invalid_reason:invalidReason,trial_n:all.length,correct_n:all.filter(r=>r.correct).length,accuracy_pct:ratio(all),timeout_count:all.filter(r=>r.timeout).length,correct_rt_median_ms:correctRT(all),block1_accuracy_pct:ratio(b1),block3_accuracy_pct:ratio(b3),block3_minus_block1_accuracy_pp:ratio(b3)-ratio(b1),block1_correct_rt_median_ms:correctRT(b1),block3_correct_rt_median_ms:correctRT(b3),block3_minus_block1_correct_rt_ms:correctRT(b3)-correctRT(b1),blur_n:blurN,hidden_n:hiddenN,device_width_px:screen.width,device_height_px:screen.height,user_agent:navigator.userAgent};for(const k of ['text','image','math']){const a=all.filter(r=>r.type===k);s[k+'_n']=a.length;s[k+'_correct_n']=a.filter(r=>r.correct).length;s[k+'_accuracy_pct']=ratio(a);s[k+'_correct_rt_median_ms']=correctRT(a)}return s}
 function safeCell(v){if(v===null||v===undefined||Number.isNaN(v))return '';let str=String(v);if(/^[\s]*[=+@-]/.test(str)&&typeof v==='string')str="'"+str;return '"'+str.replace(/"/g,'""')+'"'}
 function csv(data){if(!data.length)return '';let cols=Object.keys(data[0]);return '\ufeff'+[cols.join(','),...data.map(row=>cols.map(c=>safeCell(row[c])).join(','))].join('\r\n')}
 function saveCsv(name,data){if(!data.length)return;let blob=new Blob([csv(data)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);saved=true}
