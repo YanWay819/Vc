@@ -1,400 +1,141 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <title>PVT-10｜手機與電腦雙平台持續性警覺測驗</title>
-  <style>
-    :root { font-family: system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif; color:#eff4fc; background:#0c1220; }
-    *{box-sizing:border-box}
-    body{margin:0; min-height:100vh; overscroll-behavior-y:none; }
-    body.in-test{overflow:hidden;}
-    body.in-test main{padding:0; max-width:none;}
-    body.in-test header, body.in-test section:not(#testPanel), body.in-test .footer{display:none!important}
-    body.in-test #testPanel{display:flex!important;flex-direction:column;height:100dvh;min-height:100vh;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top, 0px) + 9px) 12px calc(env(safe-area-inset-bottom, 0px) + 10px);background:#0c1220}
-    body.in-test .target{margin:10px 0 4px; flex:1; height:auto; min-height:0; width:100%;}
-    body.in-test #testPanel>.note{margin:8px 0 4px;}
-    body.in-test #testPanel>.btnrow{margin-top:7px}
-    @supports not (height:100dvh){ body.in-test #testPanel{height:100vh} }
-    main{max-width:900px;margin:auto;padding:28px 18px 48px}
-    h1{font-size:clamp(25px,4vw,35px);margin:4px 0 10px;letter-spacing:.01em}
-    h2{font-size:20px;margin:0 0 14px}
-    p{color:#c6d2e4;line-height:1.75}
-    .eyebrow{color:#8fb2ec;font-size:12px;font-weight:750;letter-spacing:2px}
-    .muted{color:#a4b5cf}
-    .panel{background:#151e2f;border:1px solid #31415a;border-radius:18px;padding:23px;margin-top:18px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .field{margin-top:6px}
-    label{font-weight:650;display:block;margin-bottom:7px}
-    input{width:100%;background:#0e1625;color:#f5f9ff;border:1px solid #5c708c;border-radius:10px;padding:12px;font:inherit}
-    input:focus{outline:3px solid #467eba}
-    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-    button{appearance:none;border:1px solid #7189ad;background:#263c5b;color:#f9fcff;padding:12px 18px;font:inherit;font-weight:750;border-radius:11px;cursor:pointer}
-    button.primary{background:#4a85dd;border-color:#4a85dd;color:#fff}
-    button.negative{background:#692d38;border-color:#8e4d59}
-    button:hover:not(:disabled){filter:brightness(1.13)}
-    button:disabled{opacity:.4;cursor:default}
-    .note{font-size:13px;line-height:1.6;color:#a9bbd4}
-    .note strong{color:#e7f1ff}
-    .hidden{display:none!important}
-    .target{margin-top:18px;height:min(50vh,370px);min-height:275px;background:#080d15;border:2px solid #3f526e;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;outline:0;cursor:pointer}
-    .target:focus-visible{border-color:#6fa0ec}
-    .target-label{font-size:12px;letter-spacing:.12em;color:#8ea2bf;margin-bottom:22px}
-    #counter{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-family:ui-monospace,Consolas,Menlo,monospace;font-weight:750;font-size:clamp(51px,9vw,96px);letter-spacing:.04em;color:#e9f074;min-height:1.35em;text-align:center;white-space:nowrap}
-    .prompt{font-size:15px;color:#bac9df;min-height:1.6em;text-align:center}
-    .status-pill{display:inline-flex;padding:6px 10px;border-radius:100px;background:#294368;color:#d8eaff;font-size:12px;font-weight:750}
-    .metric{background:#0f1826;border:1px solid #34445b;border-radius:12px;padding:14px}
-    .metric .val{font-size:25px;line-height:1.35;font-weight:800;font-variant-numeric:tabular-nums}
-    .metric .lbl{font-size:12px;color:#aec0d9;margin-top:6px}
-    .small{font-size:13px}
-    .warning{padding:12px 14px;border-radius:10px;background:#382719;border:1px solid #8a6232;color:#ffe4b5;font-size:14px;line-height:1.65}
-    .pillrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    a{color:#9fc7ff}
-    details{margin-top:15px}
-    summary{cursor:pointer;color:#dce9ff;font-weight:700}
-    li{line-height:1.9;color:#c6d2e4}
-    .footer{font-size:12px;color:#879bb9;text-align:center;margin-top:24px}
-    @media(max-width:640px){.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.panel{padding:17px} #counter{font-size:clamp(48px,14vw,90px)} .target-label{font-size:10px} button{min-height:45px} }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>高中生綜合注意力測驗｜文字・圖片・心算</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:#0b1220;color:#eff6ff}*{box-sizing:border-box}
+body{margin:0;min-height:100vh}main{max-width:970px;margin:auto;padding:22px 16px 35px}
+h1{font-size:clamp(25px,4.8vw,35px);margin:5px 0 10px}h2{font-size:21px;margin:0 0 16px}h3{font-size:17px;margin:12px 0 8px}p,li{line-height:1.7;color:#cad7e8}.eyebrow{font-size:12px;letter-spacing:2px;color:#9fc3fe;font-weight:800}
+.panel{background:#152137;border:1px solid #354a67;border-radius:19px;margin-top:19px;padding:23px}.intro{margin:4px 0}.hidden{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid #3c516c;background:#101a2c;border-radius:14px;padding:16px;min-height:116px}.card strong{display:block;margin-bottom:8px}.card small{color:#aebfd7;line-height:1.65}
+label{display:block;font-weight:700;margin-bottom:8px}input{background:#0a1425;border:1px solid #7288a9;color:white;padding:13px;border-radius:10px;width:100%;font-size:18px;max-width:420px}input:focus,button:focus-visible{outline:3px solid #a7c6fb;outline-offset:2px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}button{background:#283e61;border:1px solid #7491b8;border-radius:12px;padding:13px 17px;font:inherit;font-weight:750;color:#fff;cursor:pointer;min-height:49px}button.primary{background:#497ed4;border-color:#609bea}button.danger{background:#6b2f39;border-color:#a25f6a}button:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:#afc0d7}.warn{color:#ffdc9b;background:#34281c;border:1px solid #9c7236;border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.7}
+#taskPanel{max-width:940px;margin:8px auto;min-height:75vh}.tasktop{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#bfd2ea;font-size:14px;flex-wrap:wrap}.pill{border:1px solid #5f80aa;border-radius:99px;padding:6px 13px;color:#e1ecfa;background:#294361;font-size:13px;font-weight:800}
+.progress{width:100%;height:7px;background:#26384f;border-radius:99px;overflow:hidden;margin:15px 0 20px}.progress >div{height:100%;background:#7caffb;width:0%;transition:width .15s}
+.instruction{text-align:center;font-size:clamp(20px,3.5vw,27px);font-weight:800;margin:10px 0 10px;line-height:1.6}.subinstruction{text-align:center;font-size:13px;color:#aebfd7;min-height:23px}
+.stimulus{min-height:250px;background:#0b1424;border:1px solid #3b5678;border-radius:16px;padding:20px 14px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:15px;margin:18px 0;user-select:none;-webkit-user-select:none}
+.textgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,530px);gap:8px 6px;text-align:center}.textgrid span{font-size:clamp(24px,4.8vw,34px);line-height:1.35;display:block;font-weight:650}.refchar{display:inline-block;background:#254674;border-radius:9px;color:#dceaff;min-width:1.8em;padding:0 .12em}
+.imagegrid{width:min(100%,600px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.imagecell{width:100%;aspect-ratio:1;background:#18263d;border:1px solid #38536f;border-radius:9px;padding:5px;display:flex;justify-content:center;align-items:center;min-height:0}.imagecell svg{height:100%;width:100%;max-height:58px}.imagecell:hover{border-color:#accbff;background:#243b58}.imagecell:active{transform:scale(.97)}
+.mathitem{font-size:clamp(43px,9vw,78px);font-weight:850;letter-spacing:.025em;font-variant-numeric:tabular-nums}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:630px;margin:auto}.choices button{font-size:clamp(20px,3vw,28px);min-height:68px}.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{text-align:center;font-size:13px;color:#aebfd7;margin:10px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:13px;border-radius:13px;background:#0d192b;border:1px solid #324764}.metric .number{font-size:clamp(23px,4vw,31px);font-weight:800;font-variant-numeric:tabular-nums}.metric .caption{font-size:12px;color:#b2c4dc;line-height:1.5;margin-top:4px}.sectionmetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.sectionmetrics .card{min-height:0}.sectionmetrics .card p{margin:4px 0;font-size:14px}
+.feedback{text-align:center;color:#ffe7ae;font-size:17px;min-height:26px;font-weight:700;margin-top:10px}details{margin-top:15px}summary{cursor:pointer;font-weight:750;color:#e7f1ff}
+footer{text-align:center;color:#8ba3c4;font-size:12px;margin:25px 0}a{color:#abcbff}
+@media(max-width:620px){main{padding:13px 11px 28px}.panel{padding:15px;margin-top:12px}.cards,.sectionmetrics{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.card{min-height:0}.stimulus{padding:14px 7px;min-height:240px}.textgrid{gap:7px 2px}.imagegrid{gap:4px}.imagecell{padding:3px;border-radius:6px}.imagecell svg{max-height:42px}.choices{gap:9px}.choices button{min-height:65px}.tasktop{font-size:12px}}
+</style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="eyebrow">SCIENCE FAIR · MOBILE TOUCH · V1.3</div>
-    <h1>PVT-10 手機／電腦持續性注意力測驗</h1>
-    <p>手機觸控與電腦鍵盤雙模式｜正式測驗 10 分鐘｜可匯出逐次反應資料供科展預試。</p>
-  </header>
-
-  <section id="setup" class="panel">
-    <h2>開始前設定</h2>
-    <div>
-      <div class="field">
-        <label for="pname">受試者姓名（必填）</label>
-        <input id="pname" type="text" maxlength="50" placeholder="例如 王小明" autocomplete="off" spellcheck="false" required>
-      </div>
-
-    </div>
-    <p class="small">請先取得受試者知情同意。手機請使用 Safari 或 Chrome，固定直向、關閉通知、勿接電話或切換 App，測驗前關閉省電模式；電腦可用空白鍵。<strong>手機與電腦反應時間不可視為完全等效，正式分析建議統一設備。</strong></p>
-    <p class="note"><strong>資料隱私：</strong>姓名會寫入下載的 CSV，供研究者配對資料。請在取得必要同意後再收集姓名，妥善保管 CSV、限制存取，並且<strong>不要將包含姓名的 CSV 上傳至公開 GitHub 專案</strong>。本網頁不會自動回傳測驗資料。</p>
-    <div class="warning">本工具為研究預試程式，未經硬體校正或正式心理計量驗證；手機觸控、刷新率及瀏覽器延遲會影響毫秒數。切換分頁或電話干擾會中止並標記無效。此版<strong>不會自動上傳資料</strong>，需另行收集 CSV。</div>
-    <div class="btnrow">
-      <button id="practiceBtn">先練習 3 次（不計分）</button>
-      <button id="startBtn" class="primary">開始正式 10 分鐘測驗</button>
-    </div>
-    <p class="note">操作方式：盯著螢幕中央。出現黃色計時數字時，手機<strong>輕點黑色測驗區任一位置</strong>；電腦<strong>按一下空白鍵</strong>。沒出現數字時不要操作。測驗時不要切換 App 或分頁。</p>
-  </section>
-
-  <section id="testPanel" class="panel hidden" aria-live="off">
-    <div class="pillrow"><span id="modeLabel" class="status-pill">測驗中</span><span id="testInfo" class="muted small">請注視中央</span></div>
-    <div id="target" class="target" tabindex="0" aria-label="測驗呈現區域；手機點擊此區或電腦按空白鍵作答">
-      <div class="target-label">PSYCHOMOTOR VIGILANCE TEST · TOUCH / SPACE</div>
-      <div id="counter">·</div>
-      <div id="prompt" class="prompt">等待刺激，請勿提前按鍵</div>
-    </div>
-    <div class="btnrow"><button id="abortBtn" class="negative">中止並標記無效</button></div>
-    <p class="note">正式施測不顯示倒數。手機點黑色區域，電腦按空白鍵。若切換 App、來電或旋轉螢幕，本次資料可能標記無效。</p>
-  </section>
-
-  <section id="result" class="panel hidden">
-    <div class="pillrow"><h2>測驗結果</h2><span id="resultTag" class="status-pill">已完成</span></div>
-    <p id="resultMsg"></p>
-    <div class="grid3">
-      <div class="metric"><div class="val" id="rtMedian">—</div><div class="lbl">有效反應時間中位數（ms）</div></div>
-      <div class="metric"><div class="val" id="lapsCount">—</div><div class="lbl">注意力遲緩次數（≥ 500 ms）</div></div>
-      <div class="metric"><div class="val" id="falseCount">—</div><div class="lbl">過早反應次數</div></div>
-      <div class="metric"><div class="val" id="nValid">—</div><div class="lbl">有效反應次數</div></div>
-      <div class="metric"><div class="val" id="nStimuli">—</div><div class="lbl">已呈現刺激次數</div></div>
-      <div class="metric"><div class="val" id="timeouts">—</div><div class="lbl">30秒未反應次數</div></div>
-    </div>
-    <div class="btnrow">
-      <button class="primary" id="csvAll">下載完整研究資料 CSV（推薦）</button>
-      <button id="csvTrials">下載逐次紀錄 CSV</button>
-      <button id="csvSummary">下載統計摘要 CSV</button>
-      <button id="restart">重新開始</button>
-    </div>
-    <p class="note">建議先下載「完整研究資料 CSV」，包含每次刺激與本次統計數據。下載前請勿關閉網頁。資料只儲存在目前頁面記憶體，<strong>不會上傳到網路</strong>。包含失焦、分頁隱藏、超過預定刺激呈現時點的延遲及每次試次的原始時間資料；如果因失焦中止，該次必須標示無效。</p>
-  </section>
-
-  <section class="panel">
-    <h2>測量規則與科展統計說明</h2>
-    <div class="grid">
-      <div>
-        <strong>正式測驗參數</strong>
-        <ul>
-          <li>正式測驗 10 分鐘；最後一個已出現的刺激仍允許作答。</li>
-          <li>每次反應後 2～10 秒隨機間隔，間隔包含 1 秒回饋時間。</li>
-          <li>反應時間 &lt; 100 ms：過早反應。</li>
-          <li>反應時間 ≥ 500 ms：注意力遲緩。</li>
-          <li>超過 30 秒未反應：逾時。</li>
-        </ul>
-      </div>
-      <div>
-        <strong>主要分析數據</strong>
-        <ul>
-          <li>有效 RT 中位數（ms）。</li>
-          <li>遲緩次數與遲緩率。</li>
-          <li>過早反應次數與逾時次數。</li>
-          <li>每次試次的 RT、預定與實際呈現時間。</li>
-          <li>施測裝置、瀏覽器、輸入方式、失焦與資料有效性註記。</li>
-        </ul>
-      </div>
-    </div>
-    <details>
-      <summary>研究與技術限制（請先閱讀）</summary>
-      <p class="small">本版採 JavaScript <code>performance.now()</code> 與 <code>requestAnimationFrame()</code> 估計視覺刺激開始時間，不能量測螢幕實際發光時間或鍵盤的物理按鍵時刻。螢幕延遲、鍵盤延遲、瀏覽器排程都會影響數據；試次間隔雖符合指定範圍，但不是已驗證儀器的完全等效複製品。建議固定設備類型、操作方向、瀏覽器及環境；做預試與重測信度評估。此版本僅供教育與研究方法預試，不能用於醫療診斷。</p>
-      <p class="small">CSV 中的 <code>frame_delay_ms</code> 是 rAF 進入刺激呈現流程時相對預定開始時刻的延遲，無法完全代表螢幕光學延遲；<code>is_valid_session</code> 記錄是否完成且未失焦，不代表設備已通過精度驗證。</p>
-    </details>
-    <p class="note">參考文獻：Basner & Dinges (2011), <em>Maximizing Sensitivity of the Psychomotor Vigilance Test (PVT) to Sleep Loss</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3079937/" target="_blank" rel="noopener">免費閱讀原文</a>。本程式是依公開描述重新撰寫的教學實作，不是作者官方授權或實驗室驗證版本。</p>
-  </section>
-  <div class="footer">PVT-10 科展研究預試工具 · V1.3 · 手機觸控／電腦鍵盤 · 不自動上傳 · 請勿作為醫療診斷</div>
+<header><div class="eyebrow">高中生科展研究工具 · V2.0</div><h1>綜合注意力測驗</h1><p class="intro">文字辨識 × 圖片搜尋 × 簡單運算｜手機、平板、電腦皆可使用｜完成後下載 CSV 數據</p></header>
+<section class="panel" id="setup">
+<h2>測驗說明</h2>
+<div class="cards">
+<div class="card"><strong>① 文字辨識</strong><small>在相似漢字中，判斷指定文字是否出現。測量文字視覺搜尋的正確率與速度。</small></div>
+<div class="card"><strong>② 圖片搜尋</strong><small>從圖案陣列中找出唯一不同的圖案，直接點選。測量視覺搜尋的正確率與速度。</small></div>
+<div class="card"><strong>③ 簡單運算</strong><small>完成兩數加減心算，選出答案。測量簡單運算正確率與作答速度。</small></div>
+</div>
+<p><strong>正式測驗：</strong>72題（每類24題），分成3個均衡階段，預計約6～12分鐘，實際時間依作答速度而異。每題設有20秒作答上限。先完成6題練習，再開始正式測驗。正式測驗不顯示對錯。</p>
+<div><label for="pname">受試者姓名（正式測驗必填）</label><input id="pname" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="輸入姓名"></div>
+<div class="btnrow"><button id="practiceBtn">開始6題練習</button><button id="startBtn" class="primary">開始正式72題測驗</button></div>
+<p id="setupMessage" role="status" class="note"></p>
+<div class="warn">研究提醒：本工具是自編的綜合認知任務，<strong>不是標準 PVT-10</strong>，也不是已驗證的「專注力總分」量表。請分開分析三類任務的正確率與反應時間；不能與先前PVT-10的500 ms遲緩率直接比較。</div>
+<p class="note"><strong>資料保護：</strong>姓名只會放進本機下載的 CSV，網頁不會自動傳送研究資料。請取得必要同意、妥善保管姓名與成績，不要將含姓名的資料上傳到公開 GitHub。建議正式研究改以匿名代碼配對並在獨立加密名冊保存姓名。</p>
+</section>
+<section id="taskPanel" class="panel hidden" aria-live="off">
+<div class="tasktop"><span id="modePill" class="pill">練習中</span><span id="trialInfo">第 1 題</span><span id="blockInfo">文字辨識</span></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div id="taskInstruction" class="instruction">準備開始</div><div class="subinstruction" id="subinstruction"></div>
+<div class="stimulus" id="stimulus"></div>
+<div id="choices" class="choices"></div>
+<div id="feedback" class="feedback" role="status"></div>
+<div class="mini">請正確、盡快作答；正式測驗請勿切換視窗、分頁或使用其他裝置。</div>
+<div class="btnrow"><button id="abortBtn" class="danger">中止測驗</button></div>
+</section>
+<section class="panel hidden" id="result">
+<div class="tasktop"><h2>測驗結果</h2><span id="resultPill" class="pill">已完成</span></div>
+<p id="resultMessage"></p>
+<div class="metrics">
+<div class="metric"><div class="number" id="allAccuracy">—</div><div class="caption">全部題目正確率</div></div>
+<div class="metric"><div class="number" id="allMedian">—</div><div class="caption">答對題目反應時間中位數</div></div>
+<div class="metric"><div class="number" id="allTimeout">—</div><div class="caption">逾時題數</div></div>
+<div class="metric"><div class="number" id="earlyAccuracy">—</div><div class="caption">前24題正確率</div></div>
+<div class="metric"><div class="number" id="lateAccuracy">—</div><div class="caption">後24題正確率</div></div>
+<div class="metric"><div class="number" id="lateEarly">—</div><div class="caption">末段－初段正確率（百分點）</div></div>
+</div>
+<h3>三類任務分開計算</h3><div class="sectionmetrics" id="sectionMetrics"></div>
+<div class="btnrow"><button class="primary" id="downloadAll">下載完整研究資料 CSV（推薦）</button><button id="downloadTrials">下載逐題紀錄 CSV</button><button id="downloadSummary">下載一人一列摘要 CSV</button><button id="restart">重新開始</button></div>
+<p class="note">完整研究資料為每題一列，並包含該次測驗摘要，方便後續用 Excel 統計。原始資料僅存於目前頁面；離開前請下載。若測驗被中止，資料會標記為無效，正式研究應排除或依事先訂定規則處理。</p>
+</section>
+<section class="panel" id="methods">
+<h2>科展分析方式與限制</h2>
+<ul>
+<li><strong>文字：</strong>正確率、答對題反應時間中位數；可能受識字、閱讀能力及視覺搜尋能力影響。</li>
+<li><strong>圖片：</strong>正確率、答對題反應時間中位數；可能受視覺能力、螢幕尺寸與手眼協調影響。</li>
+<li><strong>運算：</strong>正確率、答對題反應時間中位數；也受數學熟練度、計算策略影響。</li>
+<li><strong>表現隨時間變化：</strong>每個階段包含文字、圖片與運算各8題，比較第1階段與第3階段的正確率或答對反應時間。這只是注意力持續表現的探索性指標。</li>
+<li><strong>研究建議：</strong>統一施測裝置、瀏覽器、環境、時間與說明；先做預試並檢查重測信度。每類24題可能出現天花板效應，需要預試確認題目難度。</li>
+</ul>
+<details><summary>為什麼不再標示「PVT-10 專注力分數」？</summary><p>原本PVT-10是簡單視覺刺激反應測驗；本版本加入文字處理、視覺搜尋與運算，涉及不同認知歷程，因此不能套用PVT反應時間≥500毫秒的遲緩定義，也無法將三類反應時間直接平均成已驗證的注意力分數。本工具不能作為心理或醫療診斷。</p></details>
+<p class="note">測驗順序與題目配置由固定版本種子產生，供所有受試者使用相同題組。反應時間由瀏覽器 <code>performance.now()</code> 估計，並非硬體校正時間；不同設備與操作方式的RT未必可直接比較。</p>
+</section>
+<footer>科展綜合注意力測驗 · V2.0 · 本機 CSV 下載 · 無自動上傳</footer>
 </main>
 <script>
-(() => {
-  'use strict';
-  const VERSION = 'PVT10-ScienceFair-Mobile-1.3';
-  const DURATION_MS = 600000;
-  const MIN_ISI_MS = 2000;
-  const MAX_ISI_MS = 10000;
-  const FEEDBACK_MS = 1000;
-  const TIMEOUT_MS = 30000;
-  const FALSESTART_THRESHOLD_MS = 100;
-  const LAPSE_THRESHOLD_MS = 500;
-  const els = Object.fromEntries(['setup','pname','practiceBtn','startBtn','testPanel','modeLabel','testInfo','target','counter','prompt','abortBtn','result','resultTag','resultMsg','rtMedian','lapsCount','falseCount','nValid','nStimuli','timeouts','csvTrials','csvSummary','csvAll','restart'].map(id => [id, document.getElementById(id)]));
-
-  let state='idle', phase='waiting', practice=false;
-  let startedAt=0, startedUTC='', sessionID='', participantName='';
-  let trialCount=0, eventCount=0, practiceTrials=0, currentIsi=0, nextOnset=0;
-  let actualOnset=0, expectedOnset=0, feedbackEnd=0, feedbackText='';
-  let runningRAF=0, rows=[], nVisibility=0, nBlur=0, outcome='';
-  let savedTrials=false, savedSummary=false, savedAll=false;
-  let responseMethods = new Set();
-  let paintLast=0;
-
-  const randomISI=() => (Math.floor(Math.random()*9)+2)*1000;
-  const tnow=() => performance.now();
-  const pretty=(n,d=1) => Number.isFinite(n) ? n.toFixed(d) : '—';
-  const iso=() => new Date().toISOString();
-
-  function setView(section){
-    els.setup.classList.toggle('hidden',section!=='setup');
-    els.testPanel.classList.toggle('hidden',section!=='test');
-    els.result.classList.toggle('hidden',section!=='result');
-  }
-  function renderCounter(value,color){ els.counter.textContent=value; els.counter.style.color=color || '#e9f074'; }
-  function renderPhase(){
-    if(phase==='waiting'){ renderCounter('·','#9fb0ca'); els.prompt.textContent='等待刺激，請勿提前按鍵'; }
-    else if(phase==='feedback'){renderCounter(feedbackText,feedbackText==='FS'?'#ff8c8c':'#e9f074');els.prompt.textContent=feedbackText==='FS'?'過早按鍵，等待下一次刺激':'請等待下一次刺激';}
-  }
-  function newSession(prac){
-    cancelAnimationFrame(runningRAF);
-    practice=prac;
-    participantName=(els.pname.value||'').trim();
-    if(!practice && !participantName){alert('請先填寫受試者姓名。');els.pname.focus();return;}
-    if(!practice && !window.performance){alert('此瀏覽器不支援必要的高精度計時功能。');return;}
-    sessionID='PVT10-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-    startedAt=tnow();startedUTC=iso();trialCount=0;eventCount=0;practiceTrials=0;
-    rows=[];nVisibility=0;nBlur=0;outcome='';savedTrials=false;savedSummary=false;savedAll=false;responseMethods=new Set();
-    state=practice?'practice':'running';
-    els.modeLabel.textContent=practice?'練習中｜3 試次':'正式測驗中｜10 分鐘';
-    els.testInfo.textContent=practice?'完成3次刺激後自動返回':'觸碰黑色區域／按空白鍵；無倒數';
-    document.body.classList.add('in-test');
-    setView('test');
-    els.target.focus({preventScroll:true});
-    scheduleNext(startedAt);
-    runningRAF=requestAnimationFrame(loop);
-  }
-  function scheduleNext(after){
-    currentIsi=practice ? (Math.floor(Math.random()*2)+2)*1000 : randomISI();
-    nextOnset=after+currentIsi;
-    phase='waiting';
-    renderPhase();
-  }
-  function appendRow(type, now, rt=null, details={}){
-    eventCount++;
-    rows.push({
-      event_index:eventCount,
-      stimulus_index:details.stimulusIndex??'',
-      event_type:type,
-      isi_ms:details.isi??currentIsi,
-      planned_onset_ms:details.expected??'',
-      actual_onset_ms:details.actual??'',
-      frame_delay_ms:details.late??'',
-      reaction_time_ms:rt===null?'':Math.round(rt*1000)/1000,
-      is_lapse: type==='lapse'||type==='timeout'?1:0,
-      is_false_start:type.startsWith('false_start')?1:0,
-      is_timeout:type==='timeout'?1:0,
-      elapsed_ms:Math.round((now-startedAt)*1000)/1000,
-      utc:iso()
-    });
-  }
-  function displayStimulus(now){
-    if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
-    phase='stimulus';
-    trialCount++;
-    expectedOnset=nextOnset;
-    actualOnset=tnow();
-    renderCounter('000','#e9f074');
-    els.prompt.textContent='立刻點擊螢幕／按空白鍵！';
-    paintLast=0;
-  }
-  function receiveResponse(now){
-    const rt=now-actualOnset;
-    const extra={stimulusIndex:trialCount,isi:currentIsi,expected:Math.round((expectedOnset-startedAt)*1000)/1000,actual:Math.round((actualOnset-startedAt)*1000)/1000,late:Math.round((actualOnset-expectedOnset)*1000)/1000};
-    if(rt<FALSESTART_THRESHOLD_MS){
-      appendRow('false_start_fast',now,rt,extra);
-      showFeedback(now,'FS');
-    }else{
-      appendRow(rt>=LAPSE_THRESHOLD_MS?'lapse':'valid',now,rt,extra);
-      showFeedback(now,Math.round(rt).toString());
-    }
-    if(practice)practiceTrials++;
-  }
-  function showFeedback(now,value){
-    phase='feedback';feedbackEnd=now+FEEDBACK_MS;feedbackText=value;
-    // In standard PVT the 1 s feedback is part of the next 2–10 s interval.
-    scheduleNext(now);
-    phase='feedback';
-    renderCounter(value,value==='FS'?'#ff8c8c':'#e9f074');
-    els.prompt.textContent=value==='FS'?'過早按鍵，等待下一次刺激':'反應回饋（毫秒）';
-  }
-  function receivePremature(now){
-    appendRow('false_start_early',now,null,{isi:currentIsi});
-    showFeedback(now,'FS');
-  }
-  function loop(){
-    if(state!=='running' && state!=='practice')return;
-    const now=tnow();
-    if(phase==='stimulus'){
-      const rt=now-actualOnset;
-      if(rt>=TIMEOUT_MS){
-        const extra={stimulusIndex:trialCount,isi:currentIsi,expected:Math.round((expectedOnset-startedAt)*1000)/1000,actual:Math.round((actualOnset-startedAt)*1000)/1000,late:Math.round((actualOnset-expectedOnset)*1000)/1000};
-        appendRow('timeout',now,TIMEOUT_MS,extra);
-        if(practice)practiceTrials++;
-        showFeedback(now,'逾時');
-      }else if(now-paintLast>=20){
-        renderCounter(String(Math.max(0,Math.floor(rt))).padStart(3,'0'),'#e9f074');
-        paintLast=now;
-      }
-    }else if(phase==='feedback'){
-      if(now>=feedbackEnd){
-        if(practice && practiceTrials>=3){practiceDone();return;}
-        if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
-        phase='waiting';renderPhase();
-      }
-    }else if(phase==='waiting'){
-      if(!practice && now-startedAt>=DURATION_MS){complete('completed');return;}
-      if(now>=nextOnset){displayStimulus(now);if(state==='done')return;}
-    }
-    runningRAF=requestAnimationFrame(loop);
-  }
-  function targetPointerdown(ev){
-    if(state!=='running'&&state!=='practice')return;
-    if(ev.pointerType!=='touch'&&ev.pointerType!=='pen'&&ev.pointerType!=='mouse')return;
-    if(ev.pointerType==='mouse' && !ev.isPrimary)return;
-    if(ev.cancelable)ev.preventDefault();
-    responseMethods.add(ev.pointerType);
-    const now=tnow();
-    if(phase==='stimulus')receiveResponse(now);
-    else if(phase==='waiting')receivePremature(now);
-  }
-  function keydown(ev){
-    if(state!=='running'&&state!=='practice')return;
-    if(ev.code!=='Space'&&ev.key!==' ')return;
-    ev.preventDefault();
-    if(ev.repeat||ev.isComposing)return;
-    responseMethods.add('keyboard');
-    const now=tnow();
-    if(phase==='stimulus')receiveResponse(now);
-    else if(phase==='waiting')receivePremature(now);
-    // Feedback is temporarily noninteractive to suppress key bounce/repeated presses.
-  }
-  function practiceDone(){
-    cancelAnimationFrame(runningRAF);state='idle';
-    document.body.classList.remove('in-test');
-    setView('setup');
-    alert('已完成 3 次練習！練習資料不會納入正式測驗。請確認姓名後按「開始正式 10 分鐘測驗」。');
-  }
-  function completedStats(){
-    const valid=rows.filter(r=>r.event_type==='valid'||r.event_type==='lapse').map(r=>r.reaction_time_ms).sort((a,b)=>a-b);
-    const median=valid.length ? (valid.length%2? valid[(valid.length-1)/2] : (valid[valid.length/2-1]+valid[valid.length/2])/2) : NaN;
-    const laps=rows.filter(r=>r.is_lapse).length;
-    const fs=rows.filter(r=>r.is_false_start).length;
-    const timeout=rows.filter(r=>r.is_timeout).length;
-    return {valid:valid.length,median,laps,falseStarts:fs,timeouts:timeout,stimuli:trialCount,lapseRate:trialCount?100*laps/trialCount:NaN,
-      longFrameDelays:rows.filter(r=>typeof r.frame_delay_ms==='number'&&r.frame_delay_ms>20).length};
-  }
-  function complete(why){
-    if(state!=='running')return;
-    cancelAnimationFrame(runningRAF);
-    state='done';outcome=why;
-    document.body.classList.remove('in-test');
-    const ok=why==='completed'&&nVisibility===0&&nBlur===0;
-    const s=completedStats();
-    els.resultTag.textContent=ok?'已完成':'已中止／無效';
-    els.resultMsg.textContent=ok?'測驗已完成。請立刻下載兩份 CSV 並妥善保存。':'本次測驗因「'+why+'」中止，資料仍可匯出供品質檢查，但不建議納入正式比較。';
-    els.rtMedian.textContent=pretty(s.median,1);
-    els.lapsCount.textContent=s.laps+' ('+pretty(s.lapseRate,1)+'%)';
-    els.falseCount.textContent=s.falseStarts;
-    els.nValid.textContent=s.valid;
-    els.nStimuli.textContent=s.stimuli;
-    els.timeouts.textContent=s.timeouts;
-    setView('result');
-  }
-  function abort(reason){if(state==='running')complete(reason);else if(state==='practice')practiceDone();}
-  function csvEscape(v){
-    let value=String(v===null||v===undefined?'':v);
-    // Prevent spreadsheet formula injection in participant-entered fields.
-    if(/^[\s]*[=+@\-]/.test(value))value="'"+value;
-    return '"'+value.replace(/"/g,'""')+'"';
-  }
-  function csvDownload(name,headers,records){
-    const data='\uFEFF'+[headers.map(csvEscape).join(','),...records.map(r=>headers.map(h=>csvEscape(r[h])).join(','))].join('\r\n');
-    const blob=new Blob([data],{type:'text/csv;charset=utf-8;'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }
-  function meta(){
-    return {participant_name:participantName,session_id:sessionID,session_started_utc:startedUTC,protocol:'PVT-10 browser research pilot',software_version:VERSION,
-      sequence_note:'PVT-10 only',device_user_agent:navigator.userAgent,input_methods:[...responseMethods].join('+'),touch_capable:navigator.maxTouchPoints>0?1:0,screen_orientation:(screen.orientation&&screen.orientation.type)||'',screen_width_px:screen.width,screen_height_px:screen.height,device_pixel_ratio:window.devicePixelRatio||1,
-      session_status:outcome,is_valid_session:outcome==='completed'&&nVisibility===0&&nBlur===0?1:0,visibility_interruptions:nVisibility,focus_loss_events:nBlur};
-  }
-  function downloadTrials(){
-    const common=meta();
-    const records=rows.map(r=>({...common,...r}));
-    const headers=[...Object.keys(common),'event_index','stimulus_index','event_type','isi_ms','planned_onset_ms','actual_onset_ms','frame_delay_ms','reaction_time_ms','is_lapse','is_false_start','is_timeout','elapsed_ms','utc'];
-    csvDownload(sessionID+'_trials.csv',headers,records);
-    savedTrials=true;
-  }
-  function downloadSummary(){
-    const s=completedStats();const record={...meta(),duration_seconds:600,stimulus_count:s.stimuli,valid_responses:s.valid,median_rt_ms:Number.isFinite(s.median)?Math.round(s.median*1000)/1000:'',lapses:s.laps,lapse_rate_pct:Number.isFinite(s.lapseRate)?Math.round(s.lapseRate*1000)/1000:'',false_starts:s.falseStarts,timeouts:s.timeouts,stimulus_frame_delay_over20ms:s.longFrameDelays};
-    csvDownload(sessionID+'_summary.csv',Object.keys(record),[record]);
-    savedSummary=true;
-  }
-  function downloadAll(){
-    const s=completedStats();
-    const common={...meta(), duration_seconds:600,stimulus_count:s.stimuli,valid_responses:s.valid,median_rt_ms:Number.isFinite(s.median)?Math.round(s.median*1000)/1000:'',lapses:s.laps,lapse_rate_pct:Number.isFinite(s.lapseRate)?Math.round(s.lapseRate*1000)/1000:'',false_starts:s.falseStarts,timeouts:s.timeouts,stimulus_frame_delay_over20ms:s.longFrameDelays};
-    const records=rows.map(r=>({...common,...r}));
-    const headers=[...Object.keys(common),'event_index','stimulus_index','event_type','isi_ms','planned_onset_ms','actual_onset_ms','frame_delay_ms','reaction_time_ms','is_lapse','is_false_start','is_timeout','elapsed_ms','utc'];
-    csvDownload(sessionID+'_complete.csv',headers,records);savedAll=true;
-  }
-  els.practiceBtn.addEventListener('click',()=>newSession(true));
-  els.startBtn.addEventListener('click',()=>newSession(false));
-  els.abortBtn.addEventListener('click',()=>{if(confirm('確定要中止嗎？此測驗將被標記為無效，但仍可以匯出已取得的資料。'))abort('participant_stopped');});
-  els.csvAll.addEventListener('click',downloadAll);
-  els.csvTrials.addEventListener('click',downloadTrials);
-  els.csvSummary.addEventListener('click',downloadSummary);
-  els.restart.addEventListener('click',()=>{if(!savedAll&&(!savedTrials||!savedSummary)){if(!confirm('你還沒下載完整資料，重新開始會清除本次結果。確定繼續？'))return;}state='idle';rows=[];setView('setup');});
-  window.addEventListener('keydown',keydown,{capture:true});
-  els.target.addEventListener('pointerdown',targetPointerdown,{passive:false});
-  els.target.addEventListener('contextmenu',e=>e.preventDefault());
-  window.addEventListener('orientationchange',()=>{if(state==='running')abort('orientation_changed');});
-  document.addEventListener('visibilitychange',()=>{if((state==='running'||state==='practice')&&document.hidden){nVisibility++;abort('tab_hidden');}});
-  window.addEventListener('blur',()=>{if((state==='running'||state==='practice')&&!document.hidden){nBlur++;abort('window_lost_focus');}});
-  window.addEventListener('beforeunload',e=>{if(state==='running'||(state==='done'&&!savedAll&&(!savedTrials||!savedSummary))){e.preventDefault();e.returnValue='';}});
+(()=>{'use strict';
+const VERSION='SF-Multitask-Attention-2.0', SEED=20261218, N=72, TIMEOUT=20000;
+const $=id=>document.getElementById(id);
+const els={setup:$('setup'),taskPanel:$('taskPanel'),result:$('result'),methods:$('methods'),pname:$('pname'),practiceBtn:$('practiceBtn'),startBtn:$('startBtn'),setupMessage:$('setupMessage'),modePill:$('modePill'),trialInfo:$('trialInfo'),blockInfo:$('blockInfo'),progressBar:$('progressBar'),taskInstruction:$('taskInstruction'),subinstruction:$('subinstruction'),stimulus:$('stimulus'),choices:$('choices'),feedback:$('feedback'),abortBtn:$('abortBtn'),resultPill:$('resultPill'),resultMessage:$('resultMessage'),allAccuracy:$('allAccuracy'),allMedian:$('allMedian'),allTimeout:$('allTimeout'),earlyAccuracy:$('earlyAccuracy'),lateAccuracy:$('lateAccuracy'),lateEarly:$('lateEarly'),sectionMetrics:$('sectionMetrics'),downloadAll:$('downloadAll'),downloadTrials:$('downloadTrials'),downloadSummary:$('downloadSummary'),restart:$('restart')};
+let mode='idle',items=[],rowData=[],idx=0,sessionID='',participant='',startUTC='',endedUTC='',startPerf=0,stimOnset=0,timeoutID=null,nextID=null,invalidReason='',blurN=0,hiddenN=0,saved=false;
+function mulberry32(a){return function(){a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
+function randint(r,lo,hi){return lo+Math.floor(r()*(hi-lo+1))}function shuffle(r,arr){for(let j=arr.length-1;j>0;j--){let k=randint(r,0,j);[arr[j],arr[k]]=[arr[k],arr[j]]}return arr}
+const TEXTSETS=[{t:'晴',d:'睛情清請精靖靜菁蜻青'},{t:'辨',d:'辯辮辦瓣辟辜辛辭辭'},{t:'未',d:'末朱本木禾來米東果'},{t:'己',d:'已巳記紀起忌改杞岂'},{t:'土',d:'士王工干丰午牛生主'}];
+function textItem(r,b,i){let set=TEXTSETS[randint(r,0,TEXTSETS.length-1)];let pool=Array.from(set.d).filter(x=>x!==set.t);const has=(i%2===0);let a=Array.from({length:40},()=>pool[randint(r,0,pool.length-1)]);if(has)a[randint(r,0,39)]=set.t;return {type:'text',block:b,correct:has?'有':'沒有',target:set.t,characters:a.join(''),question:'找出「'+set.t+'」是否出現',detail:'40字／'+(has?'有':'無')+'目標'}}
+function imageItem(r,b,i){let kind=randint(r,0,3),pos=randint(r,0,35);return {type:'image',block:b,correct:String(pos),position:pos,variant:kind,question:'找出唯一不同的圖案，直接點選它',detail:'第'+(pos+1)+'格／圖形組'+kind}}
+function mathItem(r,b,i){let plus=i%2===0;let a=randint(r,14,39),z=randint(r,3,9),correct=plus?a+z:a-z;let opts=new Set([correct]);for(let tryNo=0;opts.size<4&&tryNo<200;tryNo++){let v=correct+randint(r,-8,8);if(v>=0&&v!==correct)opts.add(v)}if(opts.size<4){for(let v=correct+1;opts.size<4;v++)opts.add(v)}return {type:'math',block:b,correct:String(correct),left:a,right:z,op:plus?'+':'−',options:shuffle(r,Array.from(opts).map(String)),question:'請選出正確的計算結果',detail:a+(plus?'+':'-')+z}}
+function buildMain(){let r=mulberry32(SEED),all=[];for(let block=1;block<=3;block++){let b=[];for(let j=0;j<8;j++)b.push(textItem(r,block,j+block*8),imageItem(r,block,j+block*8),mathItem(r,block,j+block*8));all.push(...shuffle(r,b))}return all}
+function buildPractice(){let r=mulberry32(427);let out=[];for(let i=0;i<2;i++)out.push(textItem(r,0,i),imageItem(r,0,i),mathItem(r,0,i));return out}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function imageSvg(type,target){const common='fill="none" stroke="#a8d3fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';let shape='';if(type===0)shape=target?'<circle cx="30" cy="30" r="17" stroke-dasharray="76 35" transform="rotate(-45 30 30)"/>':'<circle cx="30" cy="30" r="17"/>';
+if(type===1)shape=target?'<path d="M12 38 L30 15 L48 38 Z"/>':'<path d="M12 21 L30 44 L48 21 Z"/>';
+if(type===2)shape=target?'<path d="M30 12 L48 30 L30 48 L12 30 Z"/>':'<rect x="13" y="13" width="34" height="34" rx="1"/>';
+if(type===3)shape=target?'<path d="M30 10 V50 M10 30 H50"/>':'<path d="M17 17 L43 43 M43 17 L17 43"/>';
+return '<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g '+common+'>'+shape+'</g></svg>'}
+function view(section){els.setup.classList.toggle('hidden',section!=='setup');els.taskPanel.classList.toggle('hidden',section!=='task');els.result.classList.toggle('hidden',section!=='result');els.methods.classList.toggle('hidden',section==='task');window.scrollTo({top:0,behavior:'instant'})}
+function clearScheduled(){clearTimeout(timeoutID);clearTimeout(nextID);timeoutID=null;nextID=null}
+function begin(prac){clearScheduled();participant=els.pname.value.trim();if(!prac&&!participant){alert('請先填寫受試者姓名。');els.pname.focus();return}mode=prac?'practice':'running';rowData=[];items=prac?buildPractice():buildMain();idx=0;blurN=0;hiddenN=0;invalidReason='';saved=false;sessionID='ATT-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);startUTC=new Date().toISOString();startPerf=performance.now();view('task');renderTrial()}
+function renderTrial(){clearScheduled();if(idx>=items.length){finish(false);return}const t=items[idx];const isPractice=mode==='practice';els.modePill.textContent=isPractice?'練習題（不計分）':'正式測驗';els.trialInfo.textContent=`第 ${idx+1} / ${items.length} 題`;els.blockInfo.textContent=({text:'文字辨識',image:'圖片搜尋',math:'簡單運算'})[t.type];els.progressBar.style.width=(100*idx/items.length)+'%';els.feedback.textContent='';els.stimulus.replaceChildren();els.choices.replaceChildren();els.taskInstruction.textContent=t.question;els.subinstruction.textContent=t.type==='image'?'請直接點擊格子中的不同圖案':t.type==='text'?'請判斷文字有無出現':'請在下方選出答案';
+if(t.type==='text'){let g=document.createElement('div');g.className='textgrid';g.innerHTML=Array.from(t.characters).map(c=>'<span>'+esc(c)+'</span>').join('');els.stimulus.append(g);for(const opt of ['有','沒有'])addChoice(opt,opt)}
+if(t.type==='math'){let g=document.createElement('div');g.className='mathitem';g.textContent=t.left+' '+t.op+' '+t.right+' = ?';els.stimulus.append(g);for(const opt of t.options)addChoice(opt,opt)}
+if(t.type==='image'){let g=document.createElement('div');g.className='imagegrid';for(let j=0;j<36;j++){let btn=document.createElement('button');btn.type='button';btn.className='imagecell';btn.setAttribute('aria-label','第'+(j+1)+'格');btn.innerHTML=imageSvg(t.variant,j===t.position);btn.addEventListener('click',()=>record(String(j),'點擊'));g.append(btn)}els.stimulus.append(g)}
+// Two animation frames allow layout/paint before reaction timing begins.
+let shown=idx,stage=mode;els.stimulus.style.opacity='0.98';requestAnimationFrame(()=>requestAnimationFrame(()=>{if(idx!==shown||mode!==stage)return;stimOnset=performance.now();els.stimulus.style.opacity='1';timeoutID=setTimeout(()=>record('','逾時'),TIMEOUT)}));
+}
+function addChoice(label,value){let b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>record(value,'點擊'));els.choices.append(b)}
+function record(ans,method){if(mode!=='practice'&&mode!=='running')return;if(!stimOnset)return;const t=items[idx];let now=performance.now(),rt=method==='逾時'?'':Math.max(0,Math.round(now-stimOnset)),correct=method!=='逾時'&&ans===t.correct;
+clearTimeout(timeoutID);timeoutID=null;
+rowData.push({index:idx+1,block:t.block,type:t.type,question:t.question,detail:t.detail,correct_answer:t.correct,answer:ans,correct:correct?1:0,timeout:method==='逾時'?1:0,rt_ms:rt,method,elapsed_ms:Math.round(now-startPerf)});
+stimOnset=0;els.choices.querySelectorAll('button').forEach(b=>b.disabled=true);els.stimulus.querySelectorAll('button').forEach(b=>b.disabled=true);
+if(mode==='practice')els.feedback.textContent=correct?'答對了！':'正確答案：'+(t.type==='image'?'第'+(Number(t.correct)+1)+'格':t.correct);
+idx++;els.progressBar.style.width=(100*idx/items.length)+'%';nextID=setTimeout(()=>{if(mode==='running'||mode==='practice')renderTrial()},mode==='practice'?850:350)
+}
+function abort(message){if(mode==='running'){invalidReason=message||'受試者中止';finish(true)}else if(mode==='practice'){clearScheduled();mode='idle';view('setup');els.setupMessage.textContent='練習已中止。'}}
+function finish(aborted){clearScheduled();const wasPractice=mode==='practice';if(wasPractice){mode='idle';view('setup');els.setupMessage.textContent='6題練習完成！可開始正式72題測驗。';return}
+if(mode!=='running')return;mode='done';endedUTC=new Date().toISOString();if(aborted&&!invalidReason)invalidReason='未完成測驗';view('result');const sum=makeSummary();els.resultPill.textContent=aborted?'已中止／資料無效':'已完成';els.resultMessage.textContent=(aborted?'測驗未完成；請勿納入正式分析。':'已完成72題，請立刻下載完整研究資料CSV。')+' 未儲存至網路伺服器。';els.allAccuracy.textContent=fmt(sum.accuracy_pct)+'%';els.allMedian.textContent=fmt(sum.correct_rt_median_ms,0)+' ms';els.allTimeout.textContent=String(sum.timeout_count);els.earlyAccuracy.textContent=fmt(sum.block1_accuracy_pct)+'%';els.lateAccuracy.textContent=fmt(sum.block3_accuracy_pct)+'%';els.lateEarly.textContent=(Number.isFinite(sum.block3_minus_block1_accuracy_pp)?(sum.block3_minus_block1_accuracy_pp>0?'+':'')+fmt(sum.block3_minus_block1_accuracy_pp):'—')+' pp';els.sectionMetrics.innerHTML=['text','image','math'].map((k,i)=>'<div class="card"><strong>'+['文字辨識','圖片搜尋','簡單運算'][i]+'</strong><p>正確率：'+fmt(sum[k+'_accuracy_pct'])+'%</p><p>正確題中位數：'+fmt(sum[k+'_correct_rt_median_ms'],0)+' ms</p><p>答對：'+sum[k+'_correct_n']+' / '+sum[k+'_n']+' 題</p></div>').join('')}
+function median(a){if(!a.length)return NaN;let c=[...a].sort((x,y)=>x-y),mid=Math.floor(c.length/2);return c.length%2?c[mid]:(c[mid-1]+c[mid])/2}function fmt(n,d=1){return Number.isFinite(n)?n.toFixed(d):'—'}function ratio(rows){return rows.length?100*rows.filter(r=>r.correct).length/rows.length:NaN}
+function makeSummary(){const all=rowData,b1=all.filter(r=>r.block===1),b3=all.filter(r=>r.block===3),correctRT=arr=>median(arr.filter(r=>r.correct).map(r=>r.rt_ms));let s={version:VERSION,seed:SEED,session_id:sessionID,participant_name:participant,started_utc:startUTC,ended_utc:endedUTC,completed:all.length===N&&invalidReason===''?1:0,invalid_reason:invalidReason,trial_n:all.length,correct_n:all.filter(r=>r.correct).length,accuracy_pct:ratio(all),timeout_count:all.filter(r=>r.timeout).length,correct_rt_median_ms:correctRT(all),block1_accuracy_pct:ratio(b1),block3_accuracy_pct:ratio(b3),block3_minus_block1_accuracy_pp:ratio(b3)-ratio(b1),block1_correct_rt_median_ms:correctRT(b1),block3_correct_rt_median_ms:correctRT(b3),block3_minus_block1_correct_rt_ms:correctRT(b3)-correctRT(b1),blur_n:blurN,hidden_n:hiddenN,device_width_px:screen.width,device_height_px:screen.height,user_agent:navigator.userAgent};for(const k of ['text','image','math']){const a=all.filter(r=>r.type===k);s[k+'_n']=a.length;s[k+'_correct_n']=a.filter(r=>r.correct).length;s[k+'_accuracy_pct']=ratio(a);s[k+'_correct_rt_median_ms']=correctRT(a)}return s}
+function safeCell(v){if(v===null||v===undefined||Number.isNaN(v))return '';let str=String(v);if(/^[\s]*[=+@-]/.test(str)&&typeof v==='string')str="'"+str;return '"'+str.replace(/"/g,'""')+'"'}
+function csv(data){if(!data.length)return '';let cols=Object.keys(data[0]);return '\ufeff'+[cols.join(','),...data.map(row=>cols.map(c=>safeCell(row[c])).join(','))].join('\r\n')}
+function saveCsv(name,data){if(!data.length)return;let blob=new Blob([csv(data)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);saved=true}
+function slug(){return (participant.replace(/[^\p{L}\p{N}_-]+/gu,'_')||'participant').slice(0,26)}
+function trialRecords(){return rowData.map(x=>({version:VERSION,session_id:sessionID,participant_name:participant,...x,completed:rowData.length===N&&invalidReason===''?1:0,invalid_reason:invalidReason}))}
+function summaryRecord(){return [makeSummary()]}
+els.practiceBtn.addEventListener('click',()=>begin(true));els.startBtn.addEventListener('click',()=>begin(false));els.abortBtn.addEventListener('click',()=>abort('受試者手動中止'));
+els.downloadTrials.addEventListener('click',()=>saveCsv('attention_trials_'+slug()+'.csv',trialRecords()));els.downloadSummary.addEventListener('click',()=>saveCsv('attention_summary_'+slug()+'.csv',summaryRecord()));els.downloadAll.addEventListener('click',()=>{const s=makeSummary(),rows=trialRecords().map(x=>({...x,...Object.fromEntries(Object.entries(s).map(([k,v])=>['summary_'+k,v]))}));saveCsv('attention_full_'+slug()+'.csv',rows)});els.restart.addEventListener('click',()=>{mode='idle';view('setup');els.setupMessage.textContent='如要讓下一位受試者測驗，請確認已下載上一位的CSV，並更換姓名。'});
+window.addEventListener('keydown',e=>{if(mode!=='running'&&mode!=='practice')return;if(e.key==='Escape'){e.preventDefault();abort('使用者按 Esc 中止')}else if([' ','Enter'].includes(e.key)){/* Prevent accidental response from key repeat; touch/button input only. */ e.preventDefault()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='running'||mode==='practice')){hiddenN++;abort('切換分頁或應用程式')}});
+window.addEventListener('blur',()=>{if(mode==='running'){blurN++;abort('測驗中失去視窗焦點')}});
+window.addEventListener('beforeunload',e=>{if((mode==='running'||mode==='done')&&!saved){e.preventDefault();e.returnValue=''}});
 })();
 </script>
-</body>
-</html>
+</body></html>
